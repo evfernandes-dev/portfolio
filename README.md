@@ -2,11 +2,6 @@
 
 Personal portfolio website built with HTML, CSS and vanilla JavaScript. It presents my background, technical stack, projects and contact links, with Portuguese and English content.
 
-## Notes
-
-- The site is a personal presentation layer; the technical details of each project are documented in the respective repositories.
-- Project links point to the public GitHub repositories.
-
 ## Author
 
 **Emanuel Vitor Fernandes Nascimento**
