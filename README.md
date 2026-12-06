@@ -2,16 +2,6 @@
 
 Personal portfolio website built with HTML, CSS and vanilla JavaScript. It presents my background, technical stack, projects and contact links, with Portuguese and English content.
 
-## Running locally
-
-Open `index.html` directly in a browser, or serve the folder with:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
 ## Structure
 
 ```text
