@@ -10,7 +10,7 @@ const AI_ANSWERS = {
     greeting: "Olá! Sou o EV-AI, a versão digital do Emanuel. Posso falar sobre trajetória, stack, projetos com IA e disponibilidade para estágio. O que você quer saber?",
     answers: {
       about: "Sou o Emanuel Vitor, estudante de ADS com foco em back-end em Recife. Estudo Análise e Desenvolvimento de Sistemas e construo APIs REST com Java e Spring Boot, ferramentas em Python e automações com n8n. Este portfólio reúne meus principais projetos.",
-      skills: "Minha stack principal: Java, Spring Boot, Spring Data JPA, MySQL, Python, Docker, n8n e Git. Também uso FastAPI, SQLite, LLMs locais via Ollama e Oracle Cloud para hospedar a automação.",
+      skills: "Minha stack une desenvolvimento de software e IA aplicada: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL e SQLite. Em IA, uso LLMs locais via Ollama e Groq, RAG com embeddings, tool calling e avaliação de LLMs, sempre com validação em código e testes automatizados.",
       projects: "Destaco o Estoque IA (agente com LLM local e tool calling), o Xadrez Java (jogo de terminal com modo contra o Ollama), Digital Banking API e Help Desk Pro (Java/Spring + MySQL), IDEON (projeto de equipe em hackathon) e automações n8n como Shopee Afiliados e Alerta Dólar. Todos estão na seção de projetos.",
       ai: "Meus projetos com IA: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (jogo de terminal com Ollama), F1 Neural Predictor (Pandas + rede neural), IDEON (projeto de equipe em hackathon) e PyMind (aprendizagem ativa com IA). Uso modelos locais via Ollama.",
       internship: "Sim! Estou em busca de estágio em desenvolvimento de software. Se tiver uma oportunidade, me chama em emanuelvitorfn7@gmail.com ou pelo LinkedIn.",
@@ -28,7 +28,7 @@ const AI_ANSWERS = {
     greeting: "Hi! I am EV-AI, Emanuel's digital twin. I can talk about his background, stack, AI projects and internship availability. What do you want to know?",
     answers: {
       about: "I am Emanuel Vitor, a Systems Analysis and Development student focused on back-end, based in Recife. I build REST APIs with Java and Spring Boot, Python tools and n8n automations. This portfolio gathers my main projects.",
-      skills: "My core stack: Java, Spring Boot, Spring Data JPA, MySQL, Python, Docker, n8n and Git. I also use FastAPI, SQLite, local LLMs via Ollama and Oracle Cloud to host the automation.",
+      skills: "My stack combines software development and applied AI: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL and SQLite. On the AI side, I use local LLMs via Ollama and Groq, RAG with embeddings, tool calling and LLM evaluation, always with code validation and automated tests.",
       projects: "Highlights include Estoque IA (agent with local LLM and tool calling), Xadrez Java (terminal chess game with an Ollama opponent), Digital Banking API and Help Desk Pro (Java/Spring + MySQL), IDEON (hackathon team project) and n8n automations like Shopee Affiliates and USD Alert. They are all in the projects section.",
       ai: "My AI projects: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (terminal chess game with Ollama), F1 Neural Predictor (Pandas + neural network), IDEON (hackathon team project) and PyMind (active learning with AI). I use local models via Ollama.",
       internship: "Yes! I am looking for a software development internship. If you have an opening, reach me at emanuelvitorfn7@gmail.com or on LinkedIn.",
