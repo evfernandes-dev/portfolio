@@ -55,13 +55,38 @@ const AI_ANSWERS = {
 // TODO: preencher `demo` e `docs` apenas quando os links existirem; campos vazios não renderizam botões.
 const PROJECTS = [
   {
+    name: "Hanoi Eval",
+    repo: "https://github.com/evfernandes-dev/hanoi-eval",
+    cat: "ai",
+    featured: true,
+    featuredRank: 1,
+    tech: ["Python", "Ollama", "RAG"],
+    desc: {
+      pt: "Na v9, comparei 11 condições na Torre de Hanói. " +
+        "Na melhor delas, o Qwen2.5 3B acertou 41 de 70 jogadas de referência.",
+      en: "In v9, I tested Qwen2.5 3B on the Tower of Hanoi under 11 conditions. " +
+        "In the best one, it matched 41 of 70 reference moves."
+    }
+  },
+  {
+    name: "Assistente Financeiro",
+    repo: "https://github.com/evfernandes-dev/assistente-financeiro",
+    cat: "backend",
+    featured: true,
+    featuredRank: 4,
+    tech: ["Python", "FastAPI", "PostgreSQL", "Whisper"],
+    desc: {
+      pt: "Bot do Telegram que registra receitas e despesas por texto ou voz " +
+        "e gera relatórios mensais em português.",
+      en: "Telegram bot that records income and expenses from text or voice " +
+        "messages and generates monthly reports in Brazilian Portuguese."
+    }
+  },
+  {
     name: "Xadrez Java",
     repo: "https://github.com/evfernandes-dev/xadrez-java",
     cat: "ai",
-    featured: true,
-    featuredRank: 4,
-    demo: "",
-    docs: "",
+    featured: false,
     tech: ["Java", "Ollama", "LLM local", "Terminal"],
     desc: {
       pt: "Jogo de xadrez no terminal em Java puro, com regras completas (roque, en passant, promoção e xeque-mate) e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
@@ -73,13 +98,14 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/estoque-ia",
     cat: "ai",
     featured: true,
-    featuredRank: 1,
-    demo: "",
-    docs: "",
-    tech: ["Python", "FastAPI", "Ollama", "SQLite", "Docker"],
+    featuredRank: 2,
+    tech: ["Python", "Ollama", "SQLite", "RAG"],
     desc: {
-      pt: "Agente de IA que consulta, em linguagem natural, o estoque fictício de uma farmácia. Usa FastAPI, LLM local via Ollama com tool calling, SQLite e Docker, com CI no GitHub Actions.",
-      en: "AI agent that answers natural-language questions about a pharmacy's fictional stock. Built with FastAPI, a local LLM via Ollama with tool calling, SQLite and Docker, plus CI on GitHub Actions."
+      pt: "Agente local que usa Ollama e ferramentas de consulta ao SQLite " +
+        "para responder sobre o estoque fictício de uma farmácia " +
+        "pelo terminal ou pela interface gráfica.",
+      en: "Local agent that uses Ollama and SQLite tools to answer questions " +
+        "about a fictional pharmacy's inventory from the command line or a desktop app."
     }
   },
   {
@@ -101,7 +127,7 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/helpdesk-pro",
     cat: "backend",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 5,
     demo: "",
     docs: "",
     tech: ["Java 21", "Spring Boot", "MySQL", "Docker", "JUnit"],
@@ -112,16 +138,16 @@ const PROJECTS = [
   },
   {
     name: "IDEON",
-    repo: "https://github.com/gabrielalveslopes/IDEON",
+    repo: "https://github.com/evfernandes-dev/IDEON",
     cat: "ai",
     featured: true,
-    featuredRank: 5,
-    demo: "",
-    docs: "",
-    tech: ["TypeScript", "Web app", "AI", "Hackathon"],
+    featuredRank: 6,
+    tech: ["Python", "Flask", "SQLite", "TypeScript"],
     desc: {
-      pt: "Projeto de equipe em hackathon: plataforma educacional gamificada em que professores transformam materiais em atividades com IA e alunos acompanham a evolução. O MVP inclui check-in privado de saúde mental.",
-      en: "Hackathon team project: a gamified education platform where teachers turn learning materials into AI-assisted activities while students track their progress. The MVP includes a private mental health check-in."
+      pt: "Projeto em equipe para criar atividades com IA. Desenvolvi o MVP em Flask, " +
+        "com validação de questões e testes de permissões e pontuação.",
+      en: "Our hackathon team built a platform for AI-assisted quizzes. I developed " +
+        "the Flask MVP with question validation and tests for permissions and XP."
     }
   },
   {
