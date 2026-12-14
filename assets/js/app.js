@@ -38,9 +38,6 @@ const I18N = {
     "meta.focus": "Foco",
     "meta.focusValue": "APIs REST · Automação · IA aplicada",
     "meta.github": "GitHub",
-    "meta.repos": "repositórios",
-    "meta.followers": "seguidores",
-    "meta.stars": "estrelas",
     "meta.email": "E-mail",
     "meta.copy": "Copiar",
     "meta.copied": "Copiado",
@@ -161,9 +158,6 @@ const I18N = {
     "meta.focus": "Focus",
     "meta.focusValue": "REST APIs · Automation · Applied AI",
     "meta.github": "GitHub",
-    "meta.repos": "repositories",
-    "meta.followers": "followers",
-    "meta.stars": "stars",
     "meta.email": "Email",
     "meta.copy": "Copy",
     "meta.copied": "Copied",
@@ -756,15 +750,6 @@ function applyLanguage(lang, persist) {
       "aria-label",
       header && header.classList.contains("is-open") ? t("a11y.close") : t("a11y.menu")
     );
-  }
-
-  const ghStat = document.getElementById("ghStat");
-  if (ghStat) {
-    const stars = document.getElementById("ghHeaderStars");
-    const count = stars ? stars.textContent : "4";
-    const label = `${t("meta.github")} · ${count} ${t("meta.stars")}`;
-    ghStat.setAttribute("aria-label", label);
-    ghStat.setAttribute("title", label);
   }
 
   updateThemeUI();
