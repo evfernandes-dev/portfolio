@@ -57,6 +57,7 @@ const PROJECTS = [
   {
     name: "Hanoi Eval",
     repo: "https://github.com/evfernandes-dev/hanoi-eval",
+    docs: "https://github.com/evfernandes-dev/hanoi-eval/blob/main/experimento_v9/resultados.json",
     cat: "ai",
     featured: true,
     featuredRank: 1,
@@ -142,6 +143,7 @@ const PROJECTS = [
     cat: "ai",
     featured: true,
     featuredRank: 6,
+    docs: "https://github.com/evfernandes-dev/IDEON/commit/f427b69d1c1ef151e5203017b92b8ba7915b274f",
     tech: ["Python", "Flask", "SQLite", "TypeScript"],
     desc: {
       pt: "Projeto em equipe para criar atividades com IA. Desenvolvi o MVP em Flask, " +
