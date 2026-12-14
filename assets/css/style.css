@@ -618,10 +618,6 @@ main .shell {
   margin-top: 12px;
 }
 
-.hero-cv {
-  margin-left: 14px;
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -1084,18 +1080,6 @@ main .shell {
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 2px;
-}
-
-.contact-cv {
-  margin-top: 14px;
-}
-
-@media (max-width: 640px) {
-  .hero-cv {
-    display: flex;
-    margin-left: 0;
-    margin-top: 8px;
-  }
 }
 
 .project-tags li {
