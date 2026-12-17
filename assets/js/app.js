@@ -12,9 +12,8 @@ const I18N = {
     "nav.contact": "Contato",
     "hero.role": "Estudante de ADS | Back-End",
     "hero.tagline": "APIs REST com Java e Spring Boot, automações com n8n e IA aplicada.",
-    "hero.status": "Aberto a estágio em back-end",
+    "hero.status": "Aberto a estágio em back-end ou IA aplicada",
     "hero.cta": "Ver projetos",
-    "hero.cv": "Baixar currículo",
     "hero.linksLabel": "Links de contato",
     "hero.avatarAlt": "Avatar de Emanuel Vitor",
     "hero.diagramCaption": "fig. 01 / ciclo de vida da requisição",
@@ -30,7 +29,6 @@ const I18N = {
     "map.webhook": "webhook",
     "map.footLeft": "cliente → API → dados",
     "map.footRight": "automação e LLM local",
-    "cv.download": "Baixar currículo",
     "meta.role": "Função",
     "meta.roleValue": "Estudante de ADS | Back-End",
     "meta.location": "Local",
@@ -40,9 +38,6 @@ const I18N = {
     "meta.focus": "Foco",
     "meta.focusValue": "APIs REST · Automação · IA aplicada",
     "meta.github": "GitHub",
-    "meta.repos": "repositórios",
-    "meta.followers": "seguidores",
-    "meta.stars": "estrelas",
     "meta.email": "E-mail",
     "meta.copy": "Copiar",
     "meta.copied": "Copiado",
@@ -85,7 +80,7 @@ const I18N = {
     "projects.list": "Projetos",
     "projects.empty": "Nenhum projeto nesta categoria.",
     "projects.demo": "Demo",
-    "projects.docs": "Swagger/Docs",
+    "projects.docs": "Ver detalhes",
     "projects.viewAll": "Ver todos os repositórios",
     "ai.title": "Pergunte sobre mim",
     "ai.sub": "Um assistente que roda 100% no navegador e responde sobre trajetória, stack e projetos.",
@@ -137,9 +132,8 @@ const I18N = {
     "nav.contact": "Contact",
     "hero.role": "Systems Analysis & Development Student | Back-End",
     "hero.tagline": "REST APIs with Java and Spring Boot, n8n automations and applied AI.",
-    "hero.status": "Open to back-end internships",
+    "hero.status": "Open to back-end or applied AI internships",
     "hero.cta": "View projects",
-    "hero.cv": "Download CV",
     "hero.linksLabel": "Contact links",
     "hero.avatarAlt": "Emanuel Vitor's avatar",
     "hero.diagramCaption": "fig. 01 / request lifecycle",
@@ -155,7 +149,6 @@ const I18N = {
     "map.webhook": "webhook",
     "map.footLeft": "client → API → data",
     "map.footRight": "automation and local LLM",
-    "cv.download": "Download CV",
     "meta.role": "Role",
     "meta.roleValue": "Systems Analysis & Development Student | Back-End",
     "meta.location": "Location",
@@ -165,9 +158,6 @@ const I18N = {
     "meta.focus": "Focus",
     "meta.focusValue": "REST APIs · Automation · Applied AI",
     "meta.github": "GitHub",
-    "meta.repos": "repositories",
-    "meta.followers": "followers",
-    "meta.stars": "stars",
     "meta.email": "Email",
     "meta.copy": "Copy",
     "meta.copied": "Copied",
@@ -210,7 +200,7 @@ const I18N = {
     "projects.list": "Projects",
     "projects.empty": "No projects in this category.",
     "projects.demo": "Demo",
-    "projects.docs": "Swagger/Docs",
+    "projects.docs": "View details",
     "projects.viewAll": "See all repositories",
     "ai.title": "Ask about me",
     "ai.sub": "An assistant that runs 100% in the browser and answers about my background, stack and projects.",
@@ -760,15 +750,6 @@ function applyLanguage(lang, persist) {
       "aria-label",
       header && header.classList.contains("is-open") ? t("a11y.close") : t("a11y.menu")
     );
-  }
-
-  const ghStat = document.getElementById("ghStat");
-  if (ghStat) {
-    const stars = document.getElementById("ghHeaderStars");
-    const count = stars ? stars.textContent : "4";
-    const label = `${t("meta.github")} · ${count} ${t("meta.stars")}`;
-    ghStat.setAttribute("aria-label", label);
-    ghStat.setAttribute("title", label);
   }
 
   updateThemeUI();

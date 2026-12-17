@@ -1,17 +1,19 @@
-# Portfolio
+# Emanuel Vitor’s portfolio
 
-Personal website with background, stack, projects and contact. Plain HTML, CSS and JavaScript, with Portuguese and English content.
+[View the site in English](https://evfernandes-dev.vercel.app/?lang=en)
+or [Portuguese](https://evfernandes-dev.vercel.app/?lang=pt).
 
-## Stack
+A static site built with HTML, CSS and JavaScript. Project descriptions
+and preset chat replies live in [data.js](assets/js/data.js).
 
-`HTML` · `CSS` · `JavaScript`
+## Run locally
 
-## Run
+From the repository root, start a Python 3 server.
 
-Open `index.html` in a browser or serve the folder:
-
-```bash
-python -m http.server 8000
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8000.
+Open http://127.0.0.1:8000/ in your browser.
+
+[MIT license](LICENSE)

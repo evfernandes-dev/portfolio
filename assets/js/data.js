@@ -10,9 +10,13 @@ const AI_ANSWERS = {
     greeting: "Olá! Sou o EV-AI, a versão digital do Emanuel. Posso falar sobre trajetória, stack, projetos com IA e disponibilidade para estágio. O que você quer saber?",
     answers: {
       about: "Sou o Emanuel Vitor, estudante de ADS com foco em back-end em Recife. Estudo Análise e Desenvolvimento de Sistemas e construo APIs REST com Java e Spring Boot, ferramentas em Python e automações com n8n. Este portfólio reúne meus principais projetos.",
-      skills: "Minha stack une desenvolvimento de software e IA aplicada: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL e SQLite. Em IA, uso LLMs locais via Ollama e Groq, RAG com embeddings, tool calling e avaliação de LLMs, sempre com validação em código e testes automatizados.",
-      projects: "Destaco o Estoque IA (agente com LLM local e tool calling), o Xadrez Java (jogo de terminal com modo contra o Ollama), Digital Banking API e Help Desk Pro (Java/Spring + MySQL), IDEON (projeto de equipe em hackathon) e automações n8n como Shopee Afiliados e Alerta Dólar. Todos estão na seção de projetos.",
-      ai: "Meus projetos com IA: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (jogo de terminal com Ollama), F1 Neural Predictor (Pandas + rede neural), IDEON (projeto de equipe em hackathon) e PyMind (aprendizagem ativa com IA). Uso modelos locais via Ollama.",
+      skills: "Uso Java e Spring Boot para APIs REST, Python e FastAPI para bots " +
+        "e n8n para automações. Estudo RAG, chamadas de ferramentas e avaliação de LLMs.",
+      projects: "O Assistente Financeiro registra despesas e receitas pelo Telegram. " +
+        "Também desenvolvi APIs em Java para contas bancárias e chamados de suporte.",
+      ai: "No Hanoi Eval, avalio modelos locais na Torre de Hanói. " +
+        "O Estoque IA usa Ollama para consultar dados fictícios de uma farmácia " +
+        "no SQLite pelo terminal ou pela interface gráfica.",
       internship: "Sim! Estou em busca de estágio em desenvolvimento de software. Se tiver uma oportunidade, me chama em emanuelvitorfn7@gmail.com ou pelo LinkedIn.",
       contact: "Você pode falar comigo por e-mail (emanuelvitorfn7@gmail.com), LinkedIn ou GitHub. Os links estão na seção de contato, logo abaixo.",
       fallback: "Ainda não sei responder isso. Tente perguntar sobre experiência, stack, projetos com IA ou disponibilidade para estágio."
@@ -28,9 +32,13 @@ const AI_ANSWERS = {
     greeting: "Hi! I am EV-AI, Emanuel's digital twin. I can talk about his background, stack, AI projects and internship availability. What do you want to know?",
     answers: {
       about: "I am Emanuel Vitor, a Systems Analysis and Development student focused on back-end, based in Recife. I build REST APIs with Java and Spring Boot, Python tools and n8n automations. This portfolio gathers my main projects.",
-      skills: "My stack combines software development and applied AI: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL and SQLite. On the AI side, I use local LLMs via Ollama and Groq, RAG with embeddings, tool calling and LLM evaluation, always with code validation and automated tests.",
-      projects: "Highlights include Estoque IA (agent with local LLM and tool calling), Xadrez Java (terminal chess game with an Ollama opponent), Digital Banking API and Help Desk Pro (Java/Spring + MySQL), IDEON (hackathon team project) and n8n automations like Shopee Affiliates and USD Alert. They are all in the projects section.",
-      ai: "My AI projects: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (terminal chess game with Ollama), F1 Neural Predictor (Pandas + neural network), IDEON (hackathon team project) and PyMind (active learning with AI). I use local models via Ollama.",
+      skills: "I use Java and Spring Boot for REST APIs, Python and FastAPI for bots, " +
+        "and n8n for automation. I study RAG, tool calling and LLM evaluation.",
+      projects: "Assistente Financeiro tracks expenses and income through Telegram. " +
+        "I also built Java APIs for bank accounts and support tickets.",
+      ai: "In Hanoi Eval, I evaluate local models on the Tower of Hanoi puzzle. " +
+        "Estoque IA uses Ollama to query a fictional pharmacy's SQLite inventory " +
+        "from the command line or a desktop app.",
       internship: "Yes! I am looking for a software development internship. If you have an opening, reach me at emanuelvitorfn7@gmail.com or on LinkedIn.",
       contact: "You can reach me by email (emanuelvitorfn7@gmail.com), LinkedIn or GitHub. The links are in the contact section right below.",
       fallback: "I do not know how to answer that yet. Try asking about background, stack, AI projects or internship availability."
@@ -47,13 +55,39 @@ const AI_ANSWERS = {
 // TODO: preencher `demo` e `docs` apenas quando os links existirem; campos vazios não renderizam botões.
 const PROJECTS = [
   {
+    name: "Hanoi Eval",
+    repo: "https://github.com/evfernandes-dev/hanoi-eval",
+    docs: "https://github.com/evfernandes-dev/hanoi-eval/blob/main/experimento_v9/resultados.json",
+    cat: "ai",
+    featured: true,
+    featuredRank: 1,
+    tech: ["Python", "Ollama", "RAG"],
+    desc: {
+      pt: "Na v9, comparei 11 condições na Torre de Hanói. " +
+        "Na melhor delas, o Qwen2.5 3B acertou 41 de 70 jogadas de referência.",
+      en: "In v9, I tested Qwen2.5 3B on the Tower of Hanoi under 11 conditions. " +
+        "In the best one, it matched 41 of 70 reference moves."
+    }
+  },
+  {
+    name: "Assistente Financeiro",
+    repo: "https://github.com/evfernandes-dev/assistente-financeiro",
+    cat: "backend",
+    featured: true,
+    featuredRank: 4,
+    tech: ["Python", "FastAPI", "PostgreSQL", "Whisper"],
+    desc: {
+      pt: "Bot do Telegram que registra receitas e despesas por texto ou voz " +
+        "e gera relatórios mensais em português.",
+      en: "Telegram bot that records income and expenses from text or voice " +
+        "messages and generates monthly reports in Brazilian Portuguese."
+    }
+  },
+  {
     name: "Xadrez Java",
     repo: "https://github.com/evfernandes-dev/xadrez-java",
     cat: "ai",
-    featured: true,
-    featuredRank: 4,
-    demo: "",
-    docs: "",
+    featured: false,
     tech: ["Java", "Ollama", "LLM local", "Terminal"],
     desc: {
       pt: "Jogo de xadrez no terminal em Java puro, com regras completas (roque, en passant, promoção e xeque-mate) e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
@@ -65,13 +99,14 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/estoque-ia",
     cat: "ai",
     featured: true,
-    featuredRank: 1,
-    demo: "",
-    docs: "",
-    tech: ["Python", "FastAPI", "Ollama", "SQLite", "Docker"],
+    featuredRank: 2,
+    tech: ["Python", "Ollama", "SQLite", "RAG"],
     desc: {
-      pt: "Agente de IA que consulta, em linguagem natural, o estoque fictício de uma farmácia. Usa FastAPI, LLM local via Ollama com tool calling, SQLite e Docker, com CI no GitHub Actions.",
-      en: "AI agent that answers natural-language questions about a pharmacy's fictional stock. Built with FastAPI, a local LLM via Ollama with tool calling, SQLite and Docker, plus CI on GitHub Actions."
+      pt: "Agente local que usa Ollama e ferramentas de consulta ao SQLite " +
+        "para responder sobre o estoque fictício de uma farmácia " +
+        "pelo terminal ou pela interface gráfica.",
+      en: "Local agent that uses Ollama and SQLite tools to answer questions " +
+        "about a fictional pharmacy's inventory from the command line or a desktop app."
     }
   },
   {
@@ -93,7 +128,7 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/helpdesk-pro",
     cat: "backend",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 5,
     demo: "",
     docs: "",
     tech: ["Java 21", "Spring Boot", "MySQL", "Docker", "JUnit"],
@@ -104,16 +139,17 @@ const PROJECTS = [
   },
   {
     name: "IDEON",
-    repo: "https://github.com/gabrielalveslopes/IDEON",
+    repo: "https://github.com/evfernandes-dev/IDEON",
     cat: "ai",
     featured: true,
-    featuredRank: 5,
-    demo: "",
-    docs: "",
-    tech: ["TypeScript", "Web app", "AI", "Hackathon"],
+    featuredRank: 6,
+    docs: "https://github.com/evfernandes-dev/IDEON/commit/f427b69d1c1ef151e5203017b92b8ba7915b274f",
+    tech: ["Python", "Flask", "SQLite", "TypeScript"],
     desc: {
-      pt: "Projeto de equipe em hackathon: plataforma educacional gamificada em que professores transformam materiais em atividades com IA e alunos acompanham a evolução. O MVP inclui check-in privado de saúde mental.",
-      en: "Hackathon team project: a gamified education platform where teachers turn learning materials into AI-assisted activities while students track their progress. The MVP includes a private mental health check-in."
+      pt: "Projeto em equipe para criar atividades com IA. Desenvolvi o MVP em Flask, " +
+        "com validação de questões e testes de permissões e pontuação.",
+      en: "Our hackathon team built a platform for AI-assisted quizzes. I developed " +
+        "the Flask MVP with question validation and tests for permissions and XP."
     }
   },
   {
@@ -139,17 +175,6 @@ const PROJECTS = [
     }
   },
   {
-    name: "Email Organizer",
-    repo: "https://github.com/evfernandes-dev/n8n-email-organizer",
-    cat: "automation",
-    featured: false,
-    tech: ["Python", "n8n", "JavaScript"],
-    desc: {
-      pt: "Automação com Python, JavaScript e n8n que classifica e-mails por assunto e conteúdo em Finanças, Suporte, Vendas e Outros, sem depender de APIs pagas.",
-      en: "Automation built with Python, JavaScript and n8n that classifies emails by subject and content into Finance, Support, Sales and Other, without paid APIs."
-    }
-  },
-  {
     name: "Calculadora de Valproato",
     repo: "https://github.com/evfernandes-dev/calculadora-valproato",
     cat: "python",
@@ -161,17 +186,6 @@ const PROJECTS = [
     }
   },
   {
-    name: "F1 Neural Predictor",
-    repo: "https://github.com/evfernandes-dev/f1-neural-predictor",
-    cat: "ai",
-    featured: false,
-    tech: ["Python", "Pandas", "Neural Network", "OpenF1"],
-    desc: {
-      pt: "Painel interativo em Python que estima a probabilidade de vitória de pilotos de Fórmula 1 com dados da API OpenF1, Pandas e uma rede neural.",
-      en: "Interactive Python dashboard that estimates Formula 1 drivers' win probability using OpenF1 API data, Pandas and a neural network."
-    }
-  },
-  {
     name: "Tradutor de Documentos",
     repo: "https://github.com/evfernandes-dev/tradutor-documentos",
     cat: "python",
@@ -180,39 +194,6 @@ const PROJECTS = [
     desc: {
       pt: "Aplicativo desktop em Python para traduzir arquivos TXT, PDF, DOCX, ODT e RTF, com escolha de idiomas, salvamento do resultado e histórico local.",
       en: "Python desktop app for translating TXT, PDF, DOCX, ODT and RTF files, with language selection, saving and local translation history."
-    }
-  },
-  {
-    name: "Loja Virtual",
-    repo: "https://github.com/evfernandes-dev/online_store",
-    cat: "python",
-    featured: false,
-    tech: ["Python", "OOP", "GUI"],
-    desc: {
-      pt: "Aplicação desktop de loja virtual em Python focada em POO: produtos físicos e digitais, carrinho, frete por estratégia, controle de estoque e recibo em .txt.",
-      en: "Python desktop online store focused on OOP: physical and digital products, shopping cart, strategy-based shipping, stock control and a .txt receipt."
-    }
-  },
-  {
-    name: "Sistema Bancário",
-    repo: "https://github.com/evfernandes-dev/SistemaBancario",
-    cat: "backend",
-    featured: false,
-    tech: ["Java", "OOP", "Console"],
-    desc: {
-      pt: "Sistema bancário em Java puro para praticar POO: contas, depósitos, saques e transferências via console, sem frameworks.",
-      en: "Pure Java banking system to practice OOP: accounts, deposits, withdrawals and transfers via console, with no frameworks."
-    }
-  },
-  {
-    name: "PyMind",
-    repo: "https://github.com/evfernandes-dev/PyMind-dio",
-    cat: "ai",
-    featured: false,
-    tech: ["Python", "Flask", "AI"],
-    desc: {
-      pt: "Caderno inteligente de Python back-end: aprendizagem ativa com IA, curadoria de fontes e engenharia de prompts, servido com Flask.",
-      en: "Smart Python back-end notebook: active learning with AI, source curation and prompt engineering, served with Flask."
     }
   },
   {
