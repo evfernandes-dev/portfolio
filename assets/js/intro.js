@@ -167,4 +167,33 @@
     }
     return out;
   }
+
+  function buildPortrait() {
+    if (!W) return;
+    var m = Math.min(W, H);
+    fs = clamp(m / 62, 6.5, 11);
+    charW = fs * 0.62;
+    lineH = fs * 1.02;
+    var S = m * (W < 700 ? 0.78 : 0.62);
+    var cols = Math.floor(S / charW), rows = Math.floor(S / lineH);
+    faceBox.s = S;
+    faceBox.x = W / 2 - S / 2 + (W > 900 ? W * 0.08 : 0);
+    faceBox.y = H / 2 - S / 2;
+    var field = sampleField(cols, rows);
+    particles = [];
+    var cx = faceBox.x + S / 2, cy = faceBox.y + S / 2;
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var v = field[y * cols + x];
+      if (v < 0.12) continue;
+      var tx = faceBox.x + x * charW, ty = faceBox.y + y * lineH;
+      particles.push({
+        tx: tx, ty: ty,
+        sx: rnd(-0.1, 1.1) * W, sy: rnd(-0.1, 1.1) * H,
+        bx: cx, by: cy, bt: BUILD_START,
+        v: v,
+        ch: RAMP[Math.min(RAMP.length - 1, 1 + Math.floor(v * (RAMP.length - 1)))],
+        d: Math.random() * 0.5
+      });
+    }
+  }
 })();
