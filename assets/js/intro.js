@@ -340,4 +340,25 @@
       particles[q].bt = pc ? pc.t0 : BUILD_START;
     }
   }
+
+  // ---------- desenho ----------
+  function chrome(t, alpha) {
+    // cabeçalho HUD discreto (marca + relógio), como na referência
+    ctx.globalAlpha = alpha;
+    ctx.font = "500 " + 11 + "px " + MONO;
+    ctx.fillStyle = "#fff";
+    ctx.textBaseline = "top";
+    ctx.fillRect(18, 18, 14, 14);
+    ctx.fillStyle = "#000";
+    ctx.font = "700 8px " + MONO;
+    ctx.fillText("EV", 19.5, 21.5);
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.font = "500 11px " + MONO;
+    ctx.fillText("emanuel.dev", 40, 20);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.fillText("github", W - 18, 20);
+    ctx.textAlign = "left";
+    ctx.globalAlpha = 1;
+  }
 })();
