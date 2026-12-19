@@ -119,4 +119,52 @@
   avatar.crossOrigin = "anonymous";
   avatar.onload = function () { avatarReady = true; buildPortrait(); };
   avatar.src = "https://avatars.githubusercontent.com/evfernandes-dev?s=240";
+
+  function sampleField(cols, rows) {
+    // devolve valores 0..1 por célula: borda (Sobel) + brilho com contraste esticado
+    var out = new Float32Array(cols * rows);
+    var lum = new Float32Array(cols * rows);
+    var ok = false;
+    if (avatarReady) {
+      try {
+        var oc = document.createElement("canvas");
+        oc.width = cols; oc.height = rows;
+        var o = oc.getContext("2d", { willReadFrequently: true });
+        o.drawImage(avatar, 0, 0, cols, rows);
+        var d = o.getImageData(0, 0, cols, rows).data;
+        var mn = 1, mx = 0;
+        for (var i = 0; i < cols * rows; i++) {
+          var r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+          var l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          lum[i] = l;
+          if (l < mn) mn = l;
+          if (l > mx) mx = l;
+        }
+        var span = Math.max(0.05, mx - mn);
+        for (i = 0; i < lum.length; i++) lum[i] = (lum[i] - mn) / span;
+        ok = true;
+      } catch (e) { ok = false; }
+    }
+    if (!ok) {
+      // fallback procedural: esfera sombreada com olhos
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+        var nx = x / cols - 0.5, ny = y / rows - 0.5;
+        var rr = Math.sqrt(nx * nx + ny * ny * 1.1);
+        var v = rr < 0.36 ? 0.35 + 0.6 * (1 - rr / 0.36) * (0.6 - nx) : 0;
+        var e1 = Math.hypot(nx + 0.12, ny + 0.04), e2 = Math.hypot(nx - 0.12, ny + 0.04);
+        if (e1 < 0.05 || e2 < 0.05) v = 1;
+        lum[y * cols + x] = clamp(v, 0, 1);
+      }
+    }
+    for (y = 1; y < rows - 1; y++) for (x = 1; x < cols - 1; x++) {
+      var k = y * cols + x;
+      var gx = lum[k - cols + 1] + 2 * lum[k + 1] + lum[k + cols + 1] - lum[k - cols - 1] - 2 * lum[k - 1] - lum[k + cols - 1];
+      var gy = lum[k + cols - 1] + 2 * lum[k + cols] + lum[k + cols + 1] - lum[k - cols - 1] - 2 * lum[k - cols] - lum[k - cols + 1];
+      var edge = clamp(Math.sqrt(gx * gx + gy * gy) * 0.9, 0, 1);
+      var nx2 = x / cols - 0.5, ny2 = y / rows - 0.5;
+      var mask = clamp((0.47 - Math.sqrt(nx2 * nx2 + ny2 * ny2)) / 0.08, 0, 1);
+      out[k] = clamp((0.62 * edge + 0.5 * Math.pow(lum[k], 1.4)) * mask, 0, 1);
+    }
+    return out;
+  }
 })();
