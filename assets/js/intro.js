@@ -604,4 +604,117 @@
 
     drawPanels(t);
   }
+
+  function codeColor(s) {
+    var x = s.trim();
+    if (x.charAt(0) === "<") return "#e8e6a8";
+    if (/\{$/.test(x)) return "#8bbcff";
+    if (x === "}") return "rgba(255,255,255,.45)";
+    if (/^[\w-]+:/.test(x)) return "rgba(255,255,255,.72)";
+    return "rgba(255,255,255,.92)";
+  }
+
+  function drawPanels(t) {
+    var a = seg(t, BUILD_START - 0.2, BUILD_START + 0.3) * (1 - seg(t, BUILD_END, BUILD_END + 0.4));
+    if (a <= 0) return;
+    var fsz = 11, lh = 15, i, s, ch;
+    ctx.font = "400 " + fsz + "px " + MONO;
+    ctx.textBaseline = "top";
+    var cwid = ctx.measureText("m").width;
+
+    // código fonte da peça atual (HTML + regra CSS real do style.css)
+    var px, py, pw, ph;
+    if (panelMode === "side") { px = 14; py = 58; pw = panelW; ph = H - 58 - 52; }
+    else { px = 10; pw = W - 20; ph = lh * 5 + 30; py = H - ph - 44; }
+    var maxLines = Math.floor((ph - 30) / lh);
+    var maxChars = Math.floor((pw - 40) / cwid);
+    var last = -1;
+    for (i = 0; i < stream.length; i++) { if (stream[i].t <= t) last = i; else break; }
+    ctx.globalAlpha = a * 0.82;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(px, py, pw, ph);
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = "rgba(255,255,255,.18)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+    ctx.fillStyle = "rgba(255,255,255,.08)";
+    ctx.fillRect(px, py, pw, 20);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(" index.html", px + 6, py + 4);
+    var tabw = ctx.measureText(" index.html ").width;
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.fillText(" style.css   app.js", px + 6 + tabw + 6, py + 4);
+    var from = Math.max(0, last - maxLines + 1);
+    for (i = from; i <= last; i++) {
+      var row = i - from, ly = py + 26 + row * lh;
+      s = stream[i].s;
+      if (s.length > maxChars) s = s.slice(0, maxChars - 1) + "…";
+      if (i === last) {
+        ch = Math.floor((t - stream[i].t) / 0.012);
+        s = s.slice(0, ch);
+      }
+      ctx.fillStyle = "rgba(255,255,255,.28)";
+      ctx.textAlign = "right";
+      ctx.fillText(String(i + 1), px + 30, ly);
+      ctx.textAlign = "left";
+      ctx.fillStyle = codeColor(s);
+      ctx.fillText(s, px + 38, ly);
+      if (i === last) { ctx.fillStyle = "#fff"; ctx.fillRect(px + 39 + ctx.measureText(s).width, ly, 2, fsz + 2); }
+    }
+
+    // log de renderização
+    if (panelMode === "side") {
+      var lx = W - panelW - 14, lw = panelW, lhgt = H - 58 - 52;
+      var lmax = Math.floor((lhgt - 30) / lh);
+      var lastL = -1;
+      for (i = 0; i < logs.length; i++) if (logs[i].t <= t) lastL = i;
+      ctx.globalAlpha = a * 0.82;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(lx, 58, lw, lhgt);
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "rgba(255,255,255,.18)";
+      ctx.strokeRect(lx + 0.5, 58.5, lw - 1, lhgt - 1);
+      ctx.fillStyle = "rgba(255,255,255,.08)";
+      ctx.fillRect(lx, 58, lw, 20);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(" render.log", lx + 6, 62);
+      ctx.fillStyle = "#6ee7a8";
+      ctx.textAlign = "right";
+      ctx.fillText("● live ", lx + lw - 6, 62);
+      ctx.textAlign = "left";
+      var lfrom = Math.max(0, lastL - lmax + 1);
+      var lchars = Math.floor((lw - 70) / cwid);
+      for (i = lfrom; i <= lastL; i++) {
+        var lr = i - lfrom, yy = 58 + 26 + lr * lh;
+        var L = logs[i];
+        var str = L.s.length > lchars ? L.s.slice(0, lchars - 1) + "…" : L.s;
+        ctx.fillStyle = L.ms ? "rgba(255,255,255,.82)" : "#8bbcff";
+        if (L.ms) { ctx.fillStyle = "#6ee7a8"; ctx.fillText("✓", lx + 10, yy); ctx.fillStyle = "rgba(255,255,255,.82)"; ctx.fillText(str.slice(1), lx + 10, yy); }
+        else ctx.fillText(str, lx + 10, yy);
+        if (L.ms) {
+          ctx.textAlign = "right";
+          ctx.fillStyle = "rgba(255,255,255,.4)";
+          ctx.fillText(L.ms, lx + lw - 10, yy);
+          ctx.textAlign = "left";
+        }
+      }
+    }
+
+    // barra de progresso
+    var prog = seg(t, BUILD_START, BUILD_END - 0.4);
+    var done = 0;
+    for (i = 0; i < pieces.length; i++) if (pieces[i].t0 + PIECE <= t) done++;
+    var bars = Math.round(prog * 24);
+    var msg = "> build [" + "■".repeat(bars) + "·".repeat(24 - bars) + "] " + done + "/" + pieces.length + "  " + Math.round(prog * 100) + "%";
+    ctx.font = "500 11px " + MONO;
+    var mw = ctx.measureText(msg).width;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(14, H - 38, mw + 14, 22);
+    ctx.strokeStyle = "rgba(255,255,255,.18)";
+    ctx.strokeRect(14.5, H - 37.5, mw + 13, 21);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(msg, 21, H - 33);
+    ctx.globalAlpha = 1;
+  }
 })();
