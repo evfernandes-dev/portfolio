@@ -74,4 +74,12 @@
     buildPortrait();
     if (pieces) collectPieces();
   }
+
+  // ---------- helpers ----------
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeIn(x) { return x * x * x; }
+  function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
 })();
