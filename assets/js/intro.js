@@ -384,4 +384,67 @@
     }
     ctx.globalAlpha = 1;
   }
+
+  function drawEditor(t, dim) {
+    var a = seg(t, 1.0, 1.2) * (1 - seg(t, 5.0, 5.7));
+    if (a <= 0) return;
+    var size = clamp(Math.min(W, H) / 42, 10, 14);
+    var lh = size * 1.55;
+    var x = Math.max(20, W * 0.08), y = Math.max(64, H * 0.12);
+    ctx.font = "400 " + size + "px " + MONO;
+    ctx.textBaseline = "top";
+    var gutter = ctx.measureText("00 ").width + 8;
+    var cw = ctx.measureText("m").width;
+    var shown = Math.floor(seg(t, 1.0, 1.9) * CODE.length + 0.001);
+    var typed = Math.floor(seg(t, 2.0, 3.0) * TYPED.length);
+    var inserting = t > 1.95 && t < 3.05;
+
+    for (var i = 0; i < CODE.length; i++) {
+      if (i >= shown) break;
+      var ly = y + i * lh;
+      var cur = i === TYPE_LINE && t > 1.9;
+      ctx.globalAlpha = a * dim * (cur ? 1 : 0.78);
+      ctx.fillStyle = cur ? "#fff" : "rgba(255,255,255,.32)";
+      var num = cur ? String(i + 1) : String(Math.abs(i - (t > 1.9 ? TYPE_LINE : shown - 1)));
+      ctx.textAlign = "right";
+      ctx.fillText(num, x + gutter - 10, ly);
+      ctx.textAlign = "left";
+      var txt = CODE[i];
+      var col;
+      if (/^\s*\/\//.test(txt)) col = "rgba(255,255,255,.95)";
+      else if (/^\s*@/.test(txt)) col = "rgba(255,255,255,.62)";
+      else if (/^(package|import)/.test(txt)) col = "rgba(255,255,255,.5)";
+      else col = "rgba(255,255,255,.82)";
+      ctx.fillStyle = col;
+      if (i === TYPE_LINE) txt = txt + TYPED.slice(0, typed);
+      ctx.fillText(txt, x + gutter, ly);
+      if (i === TYPE_LINE && t > 1.9 && t < 5.0) {
+        var blink = inserting || Math.floor(t * 3) % 2 === 0;
+        if (blink) {
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(x + gutter + ctx.measureText(txt).width + 1, ly, inserting ? 2 : cw, size * 1.15);
+        }
+      }
+    }
+
+    // barra de status estilo vim
+    var by = y + CODE.length * lh + lh * 0.6;
+    ctx.globalAlpha = a * dim;
+    var mode = inserting ? "INSERT" : "NORMAL";
+    ctx.font = "600 " + (size - 1) + "px " + MONO;
+    var mw = ctx.measureText(" " + mode + " ").width;
+    ctx.fillStyle = inserting ? "#e8e6a8" : "#d9d6cc";
+    ctx.fillRect(x, by, mw, size * 1.35);
+    ctx.fillStyle = "#000";
+    ctx.fillText(" " + mode + " ", x, by + size * 0.12);
+    ctx.font = "400 " + (size - 1) + "px " + MONO;
+    ctx.fillStyle = "rgba(255,255,255,.7)";
+    var p = PATH;
+    var maxW = W - x - mw - 30;
+    while (ctx.measureText(p).width > maxW && p.length > 12) p = "…" + p.slice(4);
+    ctx.fillText(" " + p, x + mw + 6, by + size * 0.12);
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.fillText(t < 3.4 ? ":set number relativenumber" : ":!./face --track", x, by + size * 1.8);
+    ctx.globalAlpha = 1;
+  }
 })();
