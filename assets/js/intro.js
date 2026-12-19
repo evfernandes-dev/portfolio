@@ -447,4 +447,63 @@
     ctx.fillText(t < 3.4 ? ":set number relativenumber" : ":!./face --track", x, by + size * 1.8);
     ctx.globalAlpha = 1;
   }
+
+  function drawPortrait(t) {
+    if (t < 3.0 || t > BUILD_START + 2 || !particles.length) return;
+    var form = easeOut(seg(t, 3.0, 3.9));
+    ctx.font = "500 " + fs + "px " + MONO;
+    ctx.textBaseline = "top";
+    var jitter = t > 3.9 && t < 5.0;
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var f = easeOut(clamp((form * 1.5) - p.d, 0, 1));
+      var x = p.sx + (p.tx - p.sx) * f;
+      var y = p.sy + (p.ty - p.sy) * f;
+      var by = p.by - Math.round(cam);
+      // retrato se desfaz e os caracteres voam para as peças do site
+      var col = easeInOut(seg(t, 4.95 + p.d * 0.3, p.bt + 0.1));
+      if (col > 0) { x += (p.bx - x) * col; y += (by - y) * col; }
+      var fade = 1 - seg(t, p.bt + 0.1, p.bt + 0.45);
+      if (fade <= 0) continue;
+      var ch = p.ch;
+      if ((jitter || col > 0) && Math.random() < (col > 0 ? 0.15 : 0.03)) ch = RAMP[1 + ((Math.random() * (RAMP.length - 1)) | 0)];
+      ctx.globalAlpha = clamp((0.25 + p.v * 0.85) * (0.3 + 0.7 * f) * fade, 0, 1);
+      ctx.fillStyle = p.v > 0.75 ? "#fff" : "rgba(235,235,235,1)";
+      ctx.fillText(ch, x, y);
+    }
+    ctx.globalAlpha = 1;
+
+    // HUD de rastreamento facial
+    var hud = seg(t, 3.7, 4.0) * (1 - seg(t, 4.9, 5.2));
+    if (hud > 0) {
+      var s = faceBox.s, bx = faceBox.x + s * 0.24, byy = faceBox.y + s * 0.22, bw = s * 0.52, bh = s * 0.5;
+      var wob = Math.sin(t * 9) * 2;
+      ctx.globalAlpha = hud;
+      ctx.strokeStyle = "rgba(255,255,255,.85)";
+      ctx.lineWidth = 1;
+      var c = 12;
+      ctx.beginPath();
+      ctx.moveTo(bx + wob, byy + c); ctx.lineTo(bx + wob, byy); ctx.lineTo(bx + c + wob, byy);
+      ctx.moveTo(bx + bw - c, byy); ctx.lineTo(bx + bw, byy); ctx.lineTo(bx + bw, byy + c);
+      ctx.moveTo(bx + bw, byy + bh - c); ctx.lineTo(bx + bw, byy + bh); ctx.lineTo(bx + bw - c, byy + bh);
+      ctx.moveTo(bx + c + wob, byy + bh); ctx.lineTo(bx + wob, byy + bh); ctx.lineTo(bx + wob, byy + bh - c);
+      ctx.stroke();
+      // linhas de ligação até o "olho" no canto
+      var ex = Math.min(W - 60, faceBox.x + s * 1.05), ey = Math.max(70, faceBox.y - 10);
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(bx + bw, byy); ctx.lineTo(ex, ey);
+      ctx.moveTo(bx + bw * 0.5, byy + bh * 0.42); ctx.lineTo(ex, ey);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(ex, ey, 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ex, ey, 4 + Math.sin(t * 6), 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.font = "400 10px " + MONO;
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      var conf = (0.93 + 0.05 * Math.sin(t * 4)).toFixed(4);
+      ctx.fillText("[\"face\"] " + conf, bx, byy - 16);
+      ctx.fillText("track " + Math.round(seg(t, 3.7, 4.8) * 100) + "%", bx + bw - 56, byy + bh + 6);
+      ctx.globalAlpha = 1;
+    }
+  }
 })();
