@@ -361,4 +361,27 @@
     ctx.textAlign = "left";
     ctx.globalAlpha = 1;
   }
+
+  function drawTerminal(t) {
+    var a = 1 - seg(t, 0.85, 1.0);
+    if (a <= 0) return;
+    var x = Math.max(24, W * 0.1), y = Math.max(70, H * 0.16);
+    ctx.globalAlpha = a;
+    ctx.font = "400 " + clamp(W / 70, 12, 15) + "px " + MONO;
+    ctx.textBaseline = "top";
+    var n = Math.floor(seg(t, 0.25, 0.8) * CMD.length);
+    var line = PROMPT + CMD.slice(0, n);
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.fillText(PROMPT, x, y);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(CMD.slice(0, n), x + ctx.measureText(PROMPT).width, y);
+    if (Math.floor(t * 3.2) % 2 === 0 || (t > 0.25 && t < 0.8)) {
+      ctx.fillRect(x + ctx.measureText(line).width + 2, y, 8, clamp(W / 70, 12, 15) * 1.1);
+    }
+    if (t > 0.82) {
+      ctx.fillStyle = "rgba(255,255,255,.4)";
+      ctx.fillText("> carregando módulos...", x, y + 24);
+    }
+    ctx.globalAlpha = 1;
+  }
 })();
