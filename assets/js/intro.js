@@ -260,4 +260,23 @@
     }
     return null;
   }
+
+  function snippet(el, frame) {
+    var lines = [];
+    var html = el.outerHTML.split(">")[0] + ">";
+    html = html.replace(/\s+/g, " ").replace(/ (aria-[\w-]+|data-i18n[\w-]*|rel|target|loading|width|height|translate)="[^"]*"/g, "");
+    lines.push(html);
+    if (frame) return lines;
+    var txt = (el.children.length === 0 ? el.textContent : "").replace(/\s+/g, " ").trim();
+    if (txt) lines.push("  " + (txt.length > 44 ? txt.slice(0, 42) + "…" : txt));
+    var rule = cssFor(el);
+    if (rule) {
+      var body = rule.cssText.slice(rule.cssText.indexOf("{") + 1, rule.cssText.lastIndexOf("}"));
+      var decls = body.split(";").map(function (d) { return d.trim(); }).filter(Boolean).slice(0, 4);
+      lines.push(rule.selectorText.split(",")[0].trim() + " {");
+      for (var i = 0; i < decls.length; i++) lines.push("  " + decls[i] + ";");
+      lines.push("}");
+    }
+    return lines;
+  }
 })();
