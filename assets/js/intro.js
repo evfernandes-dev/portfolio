@@ -279,4 +279,65 @@
     }
     return lines;
   }
+
+  function collectPieces() {
+    if (!cssRules) loadCss();
+    var sy = window.scrollY || 0;
+    pieces = [];
+    var seen = [];
+    function add(el, frame) {
+      if (seen.indexOf(el) !== -1) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return;
+      var cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") return;
+      if (r.right < 0 || r.left > W) return;
+      seen.push(el);
+      var fixed = !!el.closest(".site-header");
+      var x = Math.max(0, r.left - 3), w = Math.min(W, r.right + 3) - x;
+      var dy = r.top - 3 + (fixed ? 0 : sy);
+      var tag = el.tagName.toLowerCase();
+      pieces.push({
+        x: x, w: w, dy: dy, h: r.height + 6, fixed: fixed, frame: frame,
+        sortY: tag === "canvas" ? dy + r.height : dy + (frame ? -1 : 0),
+        label: tagLabel(el),
+        code: snippet(el, frame),
+        name: tag + ((el.getAttribute("class") || "").split(/\s+/)[0] ? "." + el.getAttribute("class").split(/\s+/)[0] : "")
+      });
+    }
+    FRAMES.forEach(function (f) { document.querySelectorAll(f).forEach(function (el) { add(el, true); }); });
+    SELECTORS.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) { add(el, false); }); });
+    pieces.sort(function (a, b) { return (a.sortY - b.sortY) || (a.x - b.x); });
+
+    var n = pieces.length || 1;
+    var step = (BUILD_END - BUILD_START - PIECE - 0.4) / Math.max(1, n - 1);
+    stream = []; logs = [];
+    for (var k = 0; k < pieces.length; k++) {
+      var p = pieces[k];
+      p.t0 = BUILD_START + k * step;
+      for (var j = 0; j < p.code.length; j++) stream.push({ t: p.t0 + j * Math.min(0.05, step / p.code.length), s: p.code[j] });
+      if (!p.frame) logs.push({ t: p.t0 + PIECE, s: "✓ " + p.name, ms: (2 + Math.random() * 14).toFixed(1) + "ms" });
+      else logs.push({ t: p.t0, s: "▸ mount " + p.label.replace(/ class="[^"]*"/, ""), ms: "" });
+    }
+    stream.sort(function (a, b) { return a.t - b.t; });
+
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - H);
+    var shell = document.querySelector(".shell");
+    var shellW = shell ? shell.getBoundingClientRect().width : 768;
+    panelW = Math.min(400, (W - shellW) / 2 - 24);
+    panelMode = panelW >= 210 ? "side" : "bottom";
+
+    // cada caractere do retrato voa para uma peça visível na primeira tela
+    var first = pieces.filter(function (p) { return !p.frame && (p.fixed || p.dy < H); });
+    var area = 0;
+    first.forEach(function (p) { area += p.w * p.h; p.acc = area; });
+    for (var q = 0; q < particles.length; q++) {
+      var pick = Math.random() * area, i2 = 0;
+      while (i2 < first.length - 1 && first[i2].acc < pick) i2++;
+      var pc = first[i2];
+      particles[q].bx = pc ? pc.x + Math.random() * pc.w : W / 2;
+      particles[q].by = pc ? pc.dy + Math.random() * pc.h : H / 2;
+      particles[q].bt = pc ? pc.t0 : BUILD_START;
+    }
+  }
 })();
