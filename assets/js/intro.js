@@ -196,4 +196,38 @@
       });
     }
   }
+
+  // ---------- montagem do site (peças reais da página, do topo ao rodapé) ----------
+  var BUILD_START = 5.45, BUILD_END = 19.5, PIECE = 0.6, FRAME_HOLD = 1.4;
+  var END = BUILD_END + 1.8;
+  var pieces = null, stream = [], logs = [], cssRules = null;
+  var cam = 0, camEnd = null, maxScroll = 0, panelW = 0, panelMode = "side";
+  var FRAMES = ["section.hero", "section.section", "#halftoneFooter"];
+  var SELECTORS = [
+    ".brand", ".nav a", ".header-tools .tool", ".map-caption", ".hero-map",
+    ".hero-profile .avatar", ".hero-id h1", ".hero-role", ".hero-tagline", ".hero-status",
+    ".hero-cta", ".hero-cv", ".chip-link", ".meta-row",
+    ".section-head h2", ".section-sub", ".about-text p", ".learning h3", ".learning li",
+    ".stack-row h3", ".stack-tech li",
+    ".filter", ".project-card .project-top", ".project-card .project-desc", ".project-card .project-tags",
+    ".project-card .project-links", ".projects-list > *", ".projects-more a",
+    ".ai-chat-bar", ".ai-messages", ".ai-chips", ".ai-form", ".ai-panel h3", ".ai-note", ".telemetry li",
+    ".contact-copy h2", ".contact-copy p", ".contact-email-row", ".contact-links > *", ".contact-cv",
+    ".hwf-brand", ".hwf-col", ".hwf-rule", ".hwf-canvas"
+  ];
+
+  function tagLabel(el) {
+    var tag = el.tagName.toLowerCase();
+    var cls = (el.getAttribute("class") || "").split(/\s+/)[0];
+    if (FRAMES.some(function (f) { return el.matches(f); })) {
+      return "<" + tag + (el.id ? " id=\"" + el.id + "\"" : "") + (cls ? " class=\"" + cls + "\"" : "") + ">";
+    }
+    var open = "<" + tag + (cls ? " class=\"" + cls + "\"" : "") + ">";
+    var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (tag === "img") return "<img class=\"" + cls + "\" src=\"avatar.png\">";
+    if (tag === "canvas") return "<canvas class=\"" + cls + "\">  // halftone";
+    if (el.querySelector && el.querySelector("svg.map-svg")) return "<svg class=\"map-svg\" viewBox=\"0 0 720 300\">";
+    if (txt.length > 28) txt = txt.slice(0, 26) + "…";
+    return txt ? open + txt + "</" + tag + ">" : open;
+  }
 })();
