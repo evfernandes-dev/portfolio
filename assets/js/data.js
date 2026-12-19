@@ -9,11 +9,11 @@ const AI_ANSWERS = {
   pt: {
     greeting: "Olá! Sou o EV-AI, a versão digital do Emanuel. Posso falar sobre trajetória, stack, projetos com IA e disponibilidade para estágio. O que você quer saber?",
     answers: {
-      about: "Sou o Emanuel Vitor, estudante de ADS com foco em back-end em Recife. Estudo Análise e Desenvolvimento de Sistemas e construo APIs REST com Java e Spring Boot, ferramentas em Python e automações com n8n. Este portfólio reúne meus principais projetos.",
+      about: "Sou o Emanuel Vitor, estudante de ADS em Recife focado em AI Engineering e back-end. Construo agentes com LLM, avalio modelos em experimentos reproduzíveis e desenvolvo APIs em Java e Python.",
       skills: "Minha stack une desenvolvimento de software e IA aplicada: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL e SQLite. Em IA, uso LLMs locais via Ollama e Groq, RAG com embeddings, tool calling e avaliação de LLMs, sempre com validação em código e testes automatizados.",
-      projects: "Destaco o Estoque IA (agente com LLM local e tool calling), o Xadrez Java (jogo de terminal com modo contra o Ollama), Digital Banking API e Help Desk Pro (Java/Spring + MySQL), IDEON (projeto de equipe em hackathon) e automações n8n como Shopee Afiliados e Alerta Dólar. Todos estão na seção de projetos.",
-      ai: "Meus projetos com IA: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (jogo de terminal com Ollama), F1 Neural Predictor (Pandas + rede neural), IDEON (projeto de equipe em hackathon) e PyMind (aprendizagem ativa com IA). Uso modelos locais via Ollama.",
-      internship: "Sim! Estou em busca de estágio em desenvolvimento de software. Se tiver uma oportunidade, me chama em emanuelvitorfn7@gmail.com ou pelo LinkedIn.",
+      projects: "Destaco o Estoque IA (agente com tool calling e RAG), o Hanoi AI Lab e o Cube Eval (avaliação de LLMs), a Digital Banking API, o Assistente Financeiro e o Help Desk Pro.",
+      ai: "Em IA: Estoque IA (tool calling validado em código, RAG e grounding), Hanoi AI Lab e Cube Eval (experimentos com controles e resultados publicados) e Assistente Financeiro (Whisper + LLM via Groq com FastAPI).",
+      internship: "Sim! Busco estágio em AI Engineering ou back-end. Se tiver uma oportunidade, me chama em emanuelvitorfn7@gmail.com ou pelo LinkedIn.",
       contact: "Você pode falar comigo por e-mail (emanuelvitorfn7@gmail.com), LinkedIn ou GitHub. Os links estão na seção de contato, logo abaixo.",
       fallback: "Ainda não sei responder isso. Tente perguntar sobre experiência, stack, projetos com IA ou disponibilidade para estágio."
     },
@@ -27,11 +27,11 @@ const AI_ANSWERS = {
   en: {
     greeting: "Hi! I am EV-AI, Emanuel's digital twin. I can talk about his background, stack, AI projects and internship availability. What do you want to know?",
     answers: {
-      about: "I am Emanuel Vitor, a Systems Analysis and Development student focused on back-end, based in Recife. I build REST APIs with Java and Spring Boot, Python tools and n8n automations. This portfolio gathers my main projects.",
+      about: "I am Emanuel Vitor, a Systems Analysis and Development student in Recife focused on AI Engineering and back-end. I build LLM agents, evaluate models in reproducible experiments and develop Java and Python APIs.",
       skills: "My stack combines software development and applied AI: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL and SQLite. On the AI side, I use local LLMs via Ollama and Groq, RAG with embeddings, tool calling and LLM evaluation, always with code validation and automated tests.",
-      projects: "Highlights include Estoque IA (agent with local LLM and tool calling), Xadrez Java (terminal chess game with an Ollama opponent), Digital Banking API and Help Desk Pro (Java/Spring + MySQL), IDEON (hackathon team project) and n8n automations like Shopee Affiliates and USD Alert. They are all in the projects section.",
-      ai: "My AI projects: Estoque IA (FastAPI + Ollama + SQLite + Docker), Xadrez Java (terminal chess game with Ollama), F1 Neural Predictor (Pandas + neural network), IDEON (hackathon team project) and PyMind (active learning with AI). I use local models via Ollama.",
-      internship: "Yes! I am looking for a software development internship. If you have an opening, reach me at emanuelvitorfn7@gmail.com or on LinkedIn.",
+      projects: "Highlights: Estoque IA (agent with tool calling and RAG), Hanoi AI Lab and Cube Eval (LLM evaluation), Digital Banking API, the Finance Assistant and Help Desk Pro.",
+      ai: "On AI: Estoque IA (code-validated tool calling, RAG and grounding), Hanoi AI Lab and Cube Eval (controlled experiments with published results) and the Finance Assistant (Whisper + LLM via Groq with FastAPI).",
+      internship: "Yes! I am looking for an AI Engineering or back-end internship. If you have an opening, reach me at emanuelvitorfn7@gmail.com or on LinkedIn.",
       contact: "You can reach me by email (emanuelvitorfn7@gmail.com), LinkedIn or GitHub. The links are in the contact section right below.",
       fallback: "I do not know how to answer that yet. Try asking about background, stack, AI projects or internship availability."
     },
@@ -47,20 +47,6 @@ const AI_ANSWERS = {
 // TODO: preencher `demo` e `docs` apenas quando os links existirem; campos vazios não renderizam botões.
 const PROJECTS = [
   {
-    name: "Xadrez Java",
-    repo: "https://github.com/evfernandes-dev/xadrez-java",
-    cat: "ai",
-    featured: true,
-    featuredRank: 4,
-    demo: "",
-    docs: "",
-    tech: ["Java", "Ollama", "LLM local", "Terminal"],
-    desc: {
-      pt: "Jogo de xadrez no terminal em Java puro, com regras completas (roque, en passant, promoção e xeque-mate) e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
-      en: "Terminal chess game in pure Java with full rules (castling, en passant, promotion and checkmate) and a mode against a local LLM through Ollama, with three difficulty levels."
-    }
-  },
-  {
     name: "Estoque IA",
     repo: "https://github.com/evfernandes-dev/estoque-ia",
     cat: "ai",
@@ -68,10 +54,38 @@ const PROJECTS = [
     featuredRank: 1,
     demo: "",
     docs: "",
-    tech: ["Python", "FastAPI", "Ollama", "SQLite", "Docker"],
+    tech: ["Python", "Ollama", "Tool calling", "RAG", "SQLite"],
     desc: {
-      pt: "Agente de IA que consulta, em linguagem natural, o estoque fictício de uma farmácia. Usa FastAPI, LLM local via Ollama com tool calling, SQLite e Docker, com CI no GitHub Actions.",
-      en: "AI agent that answers natural-language questions about a pharmacy's fictional stock. Built with FastAPI, a local LLM via Ollama with tool calling, SQLite and Docker, plus CI on GitHub Actions."
+      pt: "Agente local que responde sobre o estoque de uma farmácia fictícia. O modelo nunca escreve SQL: o código valida os argumentos, o banco abre em somente leitura e há checagem de grounding. 164 testes e CI.",
+      en: "Local agent that answers questions about a fictional pharmacy stock. The model never writes SQL: code validates arguments, the database opens read-only and answers are grounding-checked. 164 tests and CI."
+    }
+  },
+  {
+    name: "Hanoi AI Lab",
+    repo: "https://github.com/evfernandes-dev/hanoi-eval",
+    cat: "ai",
+    featured: true,
+    featuredRank: 2,
+    demo: "",
+    docs: "",
+    tech: ["Python", "LLM evaluation", "RAG", "MySQL"],
+    desc: {
+      pt: "Experimento controlado sobre um LLM pequeno resolvendo a Torre de Hanói, com e sem RAG: pré-registro, grupos de controle e validador determinístico. Resultado negativo publicado. 210 testes.",
+      en: "Controlled experiment on a small LLM solving the Tower of Hanoi with and without RAG: pre-registration, control groups and a deterministic validator. Negative result published. 210 tests."
+    }
+  },
+  {
+    name: "Cube Eval",
+    repo: "https://github.com/evfernandes-dev/cube-eval",
+    cat: "ai",
+    featured: true,
+    featuredRank: 3,
+    demo: "",
+    docs: "",
+    tech: ["Python", "Ollama", "Benchmark", "RAG"],
+    desc: {
+      pt: "Benchmark reproduzível: exemplos recuperados ajudam o Qwen2.5 3B a resolver um cubo 2x2? 120 partidas versionadas em JSONL, com baselines, análise do viés de resposta do modelo e CI.",
+      en: "Reproducible benchmark: do retrieved examples help Qwen2.5 3B solve a 2x2 cube? 120 games versioned as JSONL, with baselines, an analysis of the model's answer bias and CI."
     }
   },
   {
@@ -79,13 +93,27 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/digital-banking-api",
     cat: "backend",
     featured: true,
-    featuredRank: 3,
+    featuredRank: 4,
     demo: "",
     docs: "",
-    tech: ["Java", "Spring Boot", "Spring Data JPA", "MySQL"],
+    tech: ["Java", "Spring Boot", "MySQL", "Flyway", "Testcontainers"],
     desc: {
-      pt: "API REST para contas bancárias com criação, listagem, saldo, depósito e saque. Inclui validação de entrada, regras de negócio, tratamento centralizado de erros e testes de service e controller.",
-      en: "REST API for bank accounts with create, list, balance, deposit and withdraw operations. Includes input validation, business rules, centralized error handling and tests for the service and controller layers."
+      pt: "API bancária com transferência sem deadlock (locks em ordem de id), extrato imutável, migrações Flyway e testes de concorrência em MySQL real. 33 testes e CI.",
+      en: "Banking API with deadlock-free transfers (locks in id order), an append-only statement, Flyway migrations and concurrency tests on real MySQL. 33 tests and CI."
+    }
+  },
+  {
+    name: "Assistente Financeiro",
+    repo: "https://github.com/evfernandes-dev/assistente-financeiro",
+    cat: "ai",
+    featured: true,
+    featuredRank: 5,
+    demo: "",
+    docs: "",
+    tech: ["Python", "FastAPI", "Groq", "Whisper", "PostgreSQL"],
+    desc: {
+      pt: "Bot de Telegram que registra gastos por texto ou voz: transcrição com Whisper, extração do lançamento por LLM, validação em código e PostgreSQL, atrás de um webhook FastAPI.",
+      en: "Telegram bot that records expenses from text or voice: Whisper transcription, LLM entry extraction, code validation and PostgreSQL behind a FastAPI webhook."
     }
   },
   {
@@ -93,23 +121,42 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/helpdesk-pro",
     cat: "backend",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 6,
     demo: "",
     docs: "",
-    tech: ["Java 21", "Spring Boot", "MySQL", "Docker", "JUnit"],
+    tech: ["Java 21", "Spring Security", "MySQL", "OpenAPI", "Docker"],
     desc: {
-      pt: "Sistema de gestão de chamados de help desk: API REST em Java 21 com Spring Boot e MySQL, usando Maven, JUnit, Mockito e ambiente Docker.",
-      en: "Help desk ticket management system: REST API built with Java 21, Spring Boot and MySQL, using Maven, JUnit, Mockito and a Docker environment."
+      pt: "API de chamados com perfis USER e ADMIN, DTOs, paginação, Swagger UI e startup que recusa senha fraca. 27 testes e CI.",
+      en: "Ticket API with USER and ADMIN roles, DTOs, pagination, Swagger UI and a startup that refuses weak passwords. 27 tests and CI."
+    }
+  },
+  {
+    name: "Validador de WhatsApp",
+    repo: "https://github.com/evfernandes-dev/validador-parabola",
+    cat: "backend",
+    featured: false,
+    tech: ["Go", "SQLite", "REST API", "Docker"],
+    desc: {
+      pt: "API HTTP em Go que consulta se um telefone tem conta no WhatsApp, um número por requisição, sem enviar mensagens, com testes e Docker.",
+      en: "Go HTTP API that checks whether a phone number has a WhatsApp account, one number per request, without sending messages, with tests and Docker."
+    }
+  },
+  {
+    name: "Xadrez Java",
+    repo: "https://github.com/evfernandes-dev/xadrez-java",
+    cat: "ai",
+    featured: false,
+    tech: ["Java", "Ollama", "LLM local", "Terminal"],
+    desc: {
+      pt: "Jogo de xadrez no terminal em Java puro, com regras completas (roque, en passant, promoção e xeque-mate) e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
+      en: "Terminal chess game in pure Java with full rules (castling, en passant, promotion and checkmate) and a mode against a local LLM through Ollama, with three difficulty levels."
     }
   },
   {
     name: "IDEON",
     repo: "https://github.com/gabrielalveslopes/IDEON",
     cat: "ai",
-    featured: true,
-    featuredRank: 5,
-    demo: "",
-    docs: "",
+    featured: false,
     tech: ["TypeScript", "Web app", "AI", "Hackathon"],
     desc: {
       pt: "Projeto de equipe em hackathon: plataforma educacional gamificada em que professores transformam materiais em atividades com IA e alunos acompanham a evolução. O MVP inclui check-in privado de saúde mental.",
