@@ -82,4 +82,30 @@
   function easeIn(x) { return x * x * x; }
   function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  // ---------- conteúdo ----------
+  var PROMPT = "emanuel@recife:~$ ";
+  var CMD = "./init --portfolio";
+  var CODE = [
+    "package dev.emanuel.portfolio;",
+    "",
+    "import org.springframework.web.bind.annotation.*;",
+    "import dev.emanuel.portfolio.service.ProjetoService;",
+    "",
+    "@RestController",
+    "@RequestMapping(\"/api/portfolio\")",
+    "public class PortfolioController {",
+    "",
+    "    private final ProjetoService service;",
+    "",
+    "    @GetMapping(\"/projetos\")",
+    "    public List<Projeto> listar() {",
+    "        //",
+    "        return service.listarTodos();",
+    "    }",
+    "}"
+  ];
+  var TYPE_LINE = 13;
+  var TYPED = " eu construo as coisas que eu quero usar.";
+  var PATH = "~/projetos/portfolio/src/main/java/dev/emanuel/PortfolioController.java";
 })();
