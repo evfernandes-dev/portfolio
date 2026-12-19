@@ -230,4 +230,34 @@
     if (txt.length > 28) txt = txt.slice(0, 26) + "…";
     return txt ? open + txt + "</" + tag + ">" : open;
   }
+
+  function loadCss() {
+    cssRules = [];
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      var rules;
+      try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+      if (!rules) continue;
+      for (var j = 0; j < rules.length; j++) {
+        if (rules[j].selectorText) cssRules.push(rules[j]);
+      }
+    }
+  }
+
+  function cssFor(el) {
+    var classes = (el.getAttribute("class") || "").split(/\s+/).filter(Boolean);
+    var tag = el.tagName.toLowerCase();
+    for (var c = 0; c < classes.length; c++) {
+      var re = new RegExp("\\." + classes[c].replace(/[-]/g, "\\-") + "(?![\\w-])");
+      for (var i = 0; i < cssRules.length; i++) {
+        if (re.test(cssRules[i].selectorText)) return cssRules[i];
+      }
+    }
+    var parent = el.parentElement;
+    if (parent && parent.getAttribute("class")) {
+      var pc = parent.getAttribute("class").split(/\s+/)[0];
+      var re2 = new RegExp("\\." + pc + "\\s+" + tag + "(?![\\w-])");
+      for (i = 0; i < cssRules.length; i++) if (re2.test(cssRules[i].selectorText)) return cssRules[i];
+    }
+    return null;
+  }
 })();
