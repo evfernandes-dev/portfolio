@@ -36,4 +36,31 @@
   var prevOverflow = root.style.overflow;
   root.style.overflow = "hidden";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  // ---------- overlay ----------
+  var style = document.createElement("style");
+  style.textContent =
+    "#evIntro{position:fixed;inset:0;z-index:2147483000;background:#000;cursor:pointer}" +
+    "#evIntro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}" +
+    "#evIntroSkip{position:absolute;right:18px;bottom:16px;z-index:1;font:500 11px/1 'IBM Plex Mono',ui-monospace,Consolas,monospace;" +
+    "letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.18);" +
+    "padding:8px 10px;border-radius:4px;cursor:pointer;transition:color .2s,border-color .2s,opacity .4s}" +
+    "#evIntroSkip:hover,#evIntroSkip:focus-visible{color:#fff;border-color:rgba(255,255,255,.5);outline:none}";
+  root.appendChild(style);
+
+  var overlay = document.createElement("div");
+  overlay.id = "evIntro";
+  overlay.setAttribute("aria-hidden", "true");
+  var cv = document.createElement("canvas");
+  overlay.appendChild(cv);
+  var skipBtn = document.createElement("button");
+  skipBtn.id = "evIntroSkip";
+  skipBtn.type = "button";
+  skipBtn.textContent = "pular intro ›";
+  overlay.appendChild(skipBtn);
+  root.appendChild(overlay);
+
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = 1;
+  var MONO = "'IBM Plex Mono', ui-monospace, Consolas, monospace";
 })();
