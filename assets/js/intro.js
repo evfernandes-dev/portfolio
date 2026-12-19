@@ -31,4 +31,9 @@
   }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || /[?&]nointro\b/.test(location.search)) return;
+
+  var root = document.documentElement;
+  var prevOverflow = root.style.overflow;
+  root.style.overflow = "hidden";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 })();
