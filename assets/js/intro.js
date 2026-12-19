@@ -506,4 +506,22 @@
       ctx.globalAlpha = 1;
     }
   }
+
+  function updateCamera(t) {
+    if (!pieces || t < BUILD_START) return;
+    if (t < BUILD_END) {
+      var target = cam;
+      for (var i = pieces.length - 1; i >= 0; i--) {
+        var p = pieces[i];
+        if (p.t0 <= t && !p.fixed && !p.frame) { target = clamp(p.dy + p.h / 2 - H * 0.5, 0, maxScroll); break; }
+      }
+      cam += (target - cam) * 0.06;
+    } else {
+      if (camEnd === null) camEnd = cam;
+      cam = camEnd * (1 - easeInOut(seg(t, BUILD_END + 0.15, BUILD_END + 1.6)));
+    }
+    window.scrollTo({ top: Math.round(cam), left: 0, behavior: "instant" });
+  }
+
+  function pieceY(p) { return p.fixed ? p.dy : p.dy - Math.round(cam); }
 })();
