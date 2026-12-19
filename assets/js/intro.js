@@ -524,4 +524,84 @@
   }
 
   function pieceY(p) { return p.fixed ? p.dy : p.dy - Math.round(cam); }
+
+  function drawBuild(t) {
+    if (t < BUILD_START - 0.6) return;
+    if (!pieces) collectPieces();
+    var size = clamp(Math.min(W, H) / 70, 9, 11);
+    var i, p, y;
+
+    // 1) recorta do preto a área já renderizada de cada peça (varredura de cima para baixo)
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#000"; // precisa ser opaco para apagar 100% do preto
+    for (i = 0; i < pieces.length; i++) {
+      p = pieces[i];
+      if (p.frame) continue;
+      var r = easeInOut(seg(t, p.t0 + PIECE * 0.45, p.t0 + PIECE));
+      y = pieceY(p);
+      if (r > 0 && y < H && y + p.h > 0) ctx.fillRect(p.x, y, p.w, p.h * r);
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    // 2) wireframe + tag digitada + linha de scan
+    ctx.textBaseline = "bottom";
+    ctx.font = "500 " + size + "px " + MONO;
+    for (i = 0; i < pieces.length; i++) {
+      p = pieces[i];
+      var k = seg(t, p.t0, p.t0 + PIECE * 0.45);
+      if (k <= 0) continue;
+      var r2 = p.frame ? 0 : easeInOut(seg(t, p.t0 + PIECE * 0.45, p.t0 + PIECE));
+      var hold = p.frame ? FRAME_HOLD : PIECE;
+      var out = 1 - seg(t, p.t0 + hold, p.t0 + hold + 0.35);
+      if (out <= 0) continue;
+      y = pieceY(p);
+      if (y > H || y + p.h < 0) continue;
+      var per = 2 * (p.w + p.h), len = per * easeOut(k);
+      ctx.globalAlpha = (p.frame ? 0.5 : 0.9) * out;
+      ctx.strokeStyle = p.frame ? "#8bbcff" : "#fff";
+      ctx.lineWidth = 1;
+      ctx.setLineDash(p.frame ? [8, 6] : [4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(p.x, y);
+      var segs = [[p.w, 0], [0, p.h], [-p.w, 0], [0, -p.h]], cx = p.x, cy = y, left = len;
+      for (var s = 0; s < 4 && left > 0; s++) {
+        var L = Math.abs(segs[s][0] + segs[s][1]), u = Math.min(1, left / L);
+        cx += segs[s][0] * u; cy += segs[s][1] * u;
+        ctx.lineTo(cx, cy);
+        left -= L;
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = out;
+      ctx.fillStyle = p.frame ? "#8bbcff" : "#fff";
+      ctx.fillRect(p.x - 2, y - 2, 4, 4);
+      if (k > 0.6) ctx.fillRect(p.x + p.w - 2, y + p.h - 2, 4, 4);
+      var n = Math.floor(easeOut(k) * p.label.length);
+      var txt = p.label.slice(0, n);
+      var ly = y > size + 6 ? y - 3 : y + size + 4;
+      var tw = ctx.measureText(txt).width;
+      ctx.globalAlpha = 0.88 * out;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(p.x, ly - size - 2, tw + 8, size + 4);
+      ctx.fillStyle = p.frame ? "#8bbcff" : "#e8e6a8";
+      ctx.fillText(txt, p.x + 2, ly);
+      if (k < 1) { ctx.fillStyle = "#fff"; ctx.fillRect(p.x + 3 + tw, ly - size, 2, size); }
+      if (r2 > 0 && r2 < 1) {
+        var sy = y + p.h * r2;
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(p.x, sy - 1, p.w, 2);
+        var g = ctx.createLinearGradient(0, sy - 18, 0, sy);
+        g.addColorStop(0, "rgba(255,255,255,0)");
+        g.addColorStop(1, "rgba(255,255,255,.25)");
+        ctx.fillStyle = g;
+        ctx.fillRect(p.x, sy - 18, p.w, 18);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.textBaseline = "top";
+
+    drawPanels(t);
+  }
 })();
