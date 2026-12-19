@@ -108,4 +108,15 @@
   var TYPE_LINE = 13;
   var TYPED = " eu construo as coisas que eu quero usar.";
   var PATH = "~/projetos/portfolio/src/main/java/dev/emanuel/PortfolioController.java";
+
+  // ---------- retrato ASCII (avatar do GitHub) ----------
+  var RAMP = " .,:;-=+*x#%@";
+  var particles = [];
+  var faceBox = { x: 0, y: 0, s: 0 };
+  var fs = 9, charW = 5.6, lineH = 9.5;
+  var avatar = new Image();
+  var avatarReady = false;
+  avatar.crossOrigin = "anonymous";
+  avatar.onload = function () { avatarReady = true; buildPortrait(); };
+  avatar.src = "https://avatars.githubusercontent.com/evfernandes-dev?s=240";
 })();
