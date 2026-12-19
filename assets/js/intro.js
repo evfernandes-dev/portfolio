@@ -717,4 +717,65 @@
     ctx.fillText(msg, 21, H - 33);
     ctx.globalAlpha = 1;
   }
+
+  // ---------- loop ----------
+  var start = performance.now();
+  var offset = 0;
+  var done = false;
+  var raf = 0;
+
+  function frame(now) {
+    if (done) return;
+    var t = warp((now - start) / 1000 + offset);
+    if (t >= DURATION) { finish(); return; }
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#000";
+    // no fim da montagem a página volta ao topo enquanto o preto some
+    var bgFade = 1 - easeInOut(seg(t, BUILD_END + 0.2, END - 0.1));
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = bgFade;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+
+    var dim = 1 - 0.62 * seg(t, 3.1, 3.7);
+    chrome(t, seg(t, 0.05, 0.4) * (1 - seg(t, 4.9, 5.3)));
+    drawTerminal(t);
+    drawEditor(t, dim);
+    updateCamera(t);
+    drawPortrait(t);
+    drawBuild(t);
+
+    if (overlay.style.background !== "transparent") overlay.style.background = "transparent";
+    skipBtn.style.opacity = t > BUILD_END ? "0" : "1";
+    raf = requestAnimationFrame(frame);
+  }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(raf);
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("keydown", onKey);
+    overlay.remove();
+    style.remove();
+    root.style.overflow = prevOverflow;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+
+  function skip() {
+    // pula direto para o fim da montagem (revelação curta, sem corte seco)
+    var tr = (performance.now() - start) / 1000 + offset, target = unwarp(BUILD_END - 0.1);
+    if (tr < target) offset += target - tr;
+  }
+  function onKey(e) {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); skip(); }
+  }
+
+  overlay.addEventListener("click", skip);
+  window.addEventListener("keydown", onKey);
+  window.addEventListener("resize", resize);
+  resize();
+  raf = requestAnimationFrame(frame);
 })();
