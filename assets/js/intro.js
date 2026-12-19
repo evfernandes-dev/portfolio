@@ -63,4 +63,15 @@
   var ctx = cv.getContext("2d");
   var W = 0, H = 0, DPR = 1;
   var MONO = "'IBM Plex Mono', ui-monospace, Consolas, monospace";
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildPortrait();
+    if (pieces) collectPieces();
+  }
 })();
