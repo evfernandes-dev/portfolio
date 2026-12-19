@@ -131,17 +131,6 @@ const PROJECTS = [
     }
   },
   {
-    name: "Validador de WhatsApp",
-    repo: "https://github.com/evfernandes-dev/validador-parabola",
-    cat: "backend",
-    featured: false,
-    tech: ["Go", "SQLite", "REST API", "Docker"],
-    desc: {
-      pt: "API HTTP em Go que consulta se um telefone tem conta no WhatsApp, um número por requisição, sem enviar mensagens, com testes e Docker.",
-      en: "Go HTTP API that checks whether a phone number has a WhatsApp account, one number per request, without sending messages, with tests and Docker."
-    }
-  },
-  {
     name: "Xadrez Java",
     repo: "https://github.com/evfernandes-dev/xadrez-java",
     cat: "ai",
@@ -175,28 +164,6 @@ const PROJECTS = [
     }
   },
   {
-    name: "Alerta Dólar · n8n",
-    repo: "https://github.com/evfernandes-dev/n8n-alerta-dolar",
-    cat: "automation",
-    featured: false,
-    tech: ["n8n", "Webhook", "Google Sheets", "Gmail"],
-    desc: {
-      pt: "Workflow n8n acionado por webhook que consulta a cotação USD/BRL, avalia o valor em um nó Switch e registra no Google Sheets ou envia alerta por Gmail.",
-      en: "Webhook-triggered n8n workflow that fetches the USD/BRL exchange rate, evaluates it in a Switch node and either logs it to Google Sheets or sends a Gmail alert."
-    }
-  },
-  {
-    name: "Email Organizer",
-    repo: "https://github.com/evfernandes-dev/n8n-email-organizer",
-    cat: "automation",
-    featured: false,
-    tech: ["Python", "n8n", "JavaScript"],
-    desc: {
-      pt: "Automação com Python, JavaScript e n8n que classifica e-mails por assunto e conteúdo em Finanças, Suporte, Vendas e Outros, sem depender de APIs pagas.",
-      en: "Automation built with Python, JavaScript and n8n that classifies emails by subject and content into Finance, Support, Sales and Other, without paid APIs."
-    }
-  },
-  {
     name: "Calculadora de Valproato",
     repo: "https://github.com/evfernandes-dev/calculadora-valproato",
     cat: "python",
@@ -208,17 +175,6 @@ const PROJECTS = [
     }
   },
   {
-    name: "F1 Neural Predictor",
-    repo: "https://github.com/evfernandes-dev/f1-neural-predictor",
-    cat: "ai",
-    featured: false,
-    tech: ["Python", "Pandas", "Neural Network", "OpenF1"],
-    desc: {
-      pt: "Painel interativo em Python que estima a probabilidade de vitória de pilotos de Fórmula 1 com dados da API OpenF1, Pandas e uma rede neural.",
-      en: "Interactive Python dashboard that estimates Formula 1 drivers' win probability using OpenF1 API data, Pandas and a neural network."
-    }
-  },
-  {
     name: "Tradutor de Documentos",
     repo: "https://github.com/evfernandes-dev/tradutor-documentos",
     cat: "python",
@@ -227,39 +183,6 @@ const PROJECTS = [
     desc: {
       pt: "Aplicativo desktop em Python para traduzir arquivos TXT, PDF, DOCX, ODT e RTF, com escolha de idiomas, salvamento do resultado e histórico local.",
       en: "Python desktop app for translating TXT, PDF, DOCX, ODT and RTF files, with language selection, saving and local translation history."
-    }
-  },
-  {
-    name: "Loja Virtual",
-    repo: "https://github.com/evfernandes-dev/online_store",
-    cat: "python",
-    featured: false,
-    tech: ["Python", "OOP", "GUI"],
-    desc: {
-      pt: "Aplicação desktop de loja virtual em Python focada em POO: produtos físicos e digitais, carrinho, frete por estratégia, controle de estoque e recibo em .txt.",
-      en: "Python desktop online store focused on OOP: physical and digital products, shopping cart, strategy-based shipping, stock control and a .txt receipt."
-    }
-  },
-  {
-    name: "Sistema Bancário",
-    repo: "https://github.com/evfernandes-dev/SistemaBancario",
-    cat: "backend",
-    featured: false,
-    tech: ["Java", "OOP", "Console"],
-    desc: {
-      pt: "Sistema bancário em Java puro para praticar POO: contas, depósitos, saques e transferências via console, sem frameworks.",
-      en: "Pure Java banking system to practice OOP: accounts, deposits, withdrawals and transfers via console, with no frameworks."
-    }
-  },
-  {
-    name: "PyMind",
-    repo: "https://github.com/evfernandes-dev/PyMind-dio",
-    cat: "ai",
-    featured: false,
-    tech: ["Python", "Flask", "AI"],
-    desc: {
-      pt: "Caderno inteligente de Python back-end: aprendizagem ativa com IA, curadoria de fontes e engenharia de prompts, servido com Flask.",
-      en: "Smart Python back-end notebook: active learning with AI, source curation and prompt engineering, served with Flask."
     }
   },
   {
