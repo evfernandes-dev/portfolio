@@ -5,9 +5,9 @@ const SITE = {
   avatar: "https://github.com/evfernandes-dev.png?size=480"
 };
 
-const AI_ANSWERS = {
+const FAQ = {
   pt: {
-    greeting: "Olá! Sou o EV-AI, a versão digital do Emanuel. Posso falar sobre trajetória, stack, projetos com IA e disponibilidade para estágio. O que você quer saber?",
+    greeting: "Escolha uma pergunta abaixo ou digite a sua. As respostas são textos prontos sobre trajetória, stack, projetos com IA e estágio.",
     answers: {
       about: "Sou o Emanuel Vitor, estudante de ADS em Recife focado em AI Engineering e back-end. Construo agentes com LLM, avalio modelos em experimentos reproduzíveis e desenvolvo APIs em Java e Python.",
       skills: "Minha stack une desenvolvimento de software e IA aplicada: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL e SQLite. Em IA, uso LLMs locais via Ollama e Groq, RAG com embeddings, tool calling e avaliação de LLMs, sempre com validação em código e testes automatizados.",
@@ -15,7 +15,7 @@ const AI_ANSWERS = {
       ai: "Em IA: Estoque IA (tool calling validado em código, RAG e grounding), Hanoi AI Lab e Cube Eval (experimentos com controles e resultados publicados) e Assistente Financeiro (Whisper + LLM via Groq com FastAPI).",
       internship: "Sim! Busco estágio em AI Engineering ou back-end. Se tiver uma oportunidade, me chama em emanuelvitorfn7@gmail.com ou pelo LinkedIn.",
       contact: "Você pode falar comigo por e-mail (emanuelvitorfn7@gmail.com), LinkedIn ou GitHub. Os links estão na seção de contato, logo abaixo.",
-      fallback: "Ainda não sei responder isso. Tente perguntar sobre experiência, stack, projetos com IA ou disponibilidade para estágio."
+      fallback: "Não tenho uma resposta pronta para isso. Tente perguntar sobre trajetória, stack, projetos com IA ou estágio."
     },
     chips: [
       { key: "about", label: "Quem é você?" },
@@ -25,7 +25,7 @@ const AI_ANSWERS = {
     ]
   },
   en: {
-    greeting: "Hi! I am EV-AI, Emanuel's digital twin. I can talk about his background, stack, AI projects and internship availability. What do you want to know?",
+    greeting: "Pick a question below or type your own. The answers are ready-made texts about my background, stack, AI projects and internship.",
     answers: {
       about: "I am Emanuel Vitor, a Systems Analysis and Development student in Recife focused on AI Engineering and back-end. I build LLM agents, evaluate models in reproducible experiments and develop Java and Python APIs.",
       skills: "My stack combines software development and applied AI: Python, Java, Spring Boot, Spring Data JPA, FastAPI, MySQL, PostgreSQL and SQLite. On the AI side, I use local LLMs via Ollama and Groq, RAG with embeddings, tool calling and LLM evaluation, always with code validation and automated tests.",
@@ -33,7 +33,7 @@ const AI_ANSWERS = {
       ai: "On AI: Estoque IA (code-validated tool calling, RAG and grounding), Hanoi AI Lab and Cube Eval (controlled experiments with published results) and the Finance Assistant (Whisper + LLM via Groq with FastAPI).",
       internship: "Yes! I am looking for an AI Engineering or back-end internship. If you have an opening, reach me at emanuelvitorfn7@gmail.com or on LinkedIn.",
       contact: "You can reach me by email (emanuelvitorfn7@gmail.com), LinkedIn or GitHub. The links are in the contact section right below.",
-      fallback: "I do not know how to answer that yet. Try asking about background, stack, AI projects or internship availability."
+      fallback: "I do not have a ready answer for that. Try asking about background, stack, AI projects or internship."
     },
     chips: [
       { key: "about", label: "Who are you?" },

@@ -8,7 +8,7 @@ const I18N = {
     "nav.about": "Sobre",
     "nav.skills": "Stack",
     "nav.projects": "Projetos",
-    "nav.ai": "IA",
+    "nav.ai": "Perguntas",
     "nav.contact": "Contato",
     "hero.role": "Estudante de AI Engineering | Back-End",
     "hero.tagline": "Agentes com LLM, tool calling, RAG e avaliação de modelos, apoiados em back-end com Java, Python e testes automatizados.",
@@ -88,13 +88,13 @@ const I18N = {
     "projects.demo": "Demo",
     "projects.docs": "Swagger/Docs",
     "projects.viewAll": "Ver todos os repositórios",
-    "ai.title": "Pergunte sobre mim",
-    "ai.sub": "Um assistente que roda 100% no navegador e responde sobre trajetória, stack e projetos.",
-    "ai.status": "ativo · local",
-    "ai.panelTitle": "Sob o capô",
-    "ai.note": "As respostas vêm de um roteador de palavras-chave e de textos que eu escrevi. Sem servidor, sem chave de API.",
-    "ai.noteFoot": "Sem histórico salvo: recarregar a página começa a conversa do zero.",
-    "ai.metric.engine": "Motor",
+    "ai.title": "Perguntas frequentes",
+    "ai.sub": "Respostas prontas, escritas por mim, sobre trajetória, stack e projetos.",
+    "ai.status": "respostas prontas",
+    "ai.panelTitle": "Como funciona",
+    "ai.note": "Um código simples procura palavras-chave na pergunta e mostra um texto que eu escrevi. Não há modelo de IA, servidor nem chave de API.",
+    "ai.noteFoot": "Sem histórico salvo: recarregar a página limpa as perguntas.",
+    "ai.metric.engine": "Busca",
     "ai.metric.engineValue": "palavras-chave",
     "ai.metric.where": "Onde roda",
     "ai.metric.whereValue": "no seu navegador",
@@ -102,8 +102,8 @@ const I18N = {
     "ai.metric.privacyValue": "nenhum",
     "ai.metric.languages": "Idiomas",
     "ai.metric.languagesValue": "PT · EN",
-    "ai.placeholder": "Pergunte algo sobre mim...",
-    "ai.send": "Enviar mensagem",
+    "ai.placeholder": "Digite uma pergunta...",
+    "ai.send": "Buscar resposta",
     "contact.title": "Me chama",
     "contact.text": "Estou em busca de estágio em AI Engineering ou back-end. Se tiver uma vaga, um projeto ou só quiser trocar ideia, me chama.",
     "contact.location": "Local",
@@ -118,7 +118,7 @@ const I18N = {
     "footer.repos": "Repositórios",
     "footer.about": "Sobre",
     "footer.stack": "Stack",
-    "footer.ai": "IA",
+    "footer.ai": "Perguntas",
     "footer.location": "Recife · Brasil",
     "footer.metaLocation": "Recife / Brasil",
     "footer.back": "Voltar ao topo",
@@ -134,7 +134,7 @@ const I18N = {
     "nav.about": "About",
     "nav.skills": "Stack",
     "nav.projects": "Projects",
-    "nav.ai": "AI",
+    "nav.ai": "FAQ",
     "nav.contact": "Contact",
     "hero.role": "AI Engineering Student | Back-End",
     "hero.tagline": "LLM agents, tool calling, RAG and model evaluation, backed by Java and Python back-end with automated tests.",
@@ -214,13 +214,13 @@ const I18N = {
     "projects.demo": "Demo",
     "projects.docs": "Swagger/Docs",
     "projects.viewAll": "See all repositories",
-    "ai.title": "Ask about me",
-    "ai.sub": "An assistant that runs 100% in the browser and answers about my background, stack and projects.",
-    "ai.status": "active · local",
-    "ai.panelTitle": "Under the hood",
-    "ai.note": "Answers come from a keyword router and from texts I wrote myself. No server, no API key.",
-    "ai.noteFoot": "No history saved: reloading the page starts the conversation over.",
-    "ai.metric.engine": "Engine",
+    "ai.title": "Frequently asked questions",
+    "ai.sub": "Ready-made answers, written by me, about my background, stack and projects.",
+    "ai.status": "ready-made answers",
+    "ai.panelTitle": "How it works",
+    "ai.note": "A small script looks for keywords in the question and shows a text I wrote. There is no AI model, server or API key.",
+    "ai.noteFoot": "No history saved: reloading the page clears the questions.",
+    "ai.metric.engine": "Search",
     "ai.metric.engineValue": "keywords",
     "ai.metric.where": "Runs",
     "ai.metric.whereValue": "in your browser",
@@ -228,8 +228,8 @@ const I18N = {
     "ai.metric.privacyValue": "none",
     "ai.metric.languages": "Languages",
     "ai.metric.languagesValue": "PT · EN",
-    "ai.placeholder": "Ask something about me...",
-    "ai.send": "Send message",
+    "ai.placeholder": "Type a question...",
+    "ai.send": "Find answer",
     "contact.title": "Get in touch",
     "contact.text": "I am looking for an AI Engineering or back-end internship. If you have an opening, a project, or just want to talk tech, reach out.",
     "contact.location": "Location",
@@ -244,7 +244,7 @@ const I18N = {
     "footer.repos": "Repositories",
     "footer.about": "About",
     "footer.stack": "Stack",
-    "footer.ai": "AI",
+    "footer.ai": "FAQ",
     "footer.location": "Recife · Brazil",
     "footer.metaLocation": "Recife / Brazil",
     "footer.back": "Back to top",
@@ -461,7 +461,7 @@ function aiScroll() {
 
 function aiRefreshChips() {
   if (!aiChips) return;
-  const data = AI_ANSWERS[state.lang];
+  const data = FAQ[state.lang];
   aiChips.innerHTML = data.chips
     .map((chip) => `<button type="button" data-key="${chip.key}">${chip.label}</button>`)
     .join("");
@@ -474,7 +474,7 @@ function aiAddMessage(role, text) {
   const avatar = document.createElement("span");
   avatar.className = "ai-msg-avatar";
   avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = role === "bot" ? "AI" : "EV";
+  avatar.textContent = role === "bot" ? "EV" : "?";
 
   const bubble = document.createElement("div");
   bubble.className = "ai-bubble";
@@ -487,7 +487,7 @@ function aiAddMessage(role, text) {
 }
 
 function aiAnswer(key) {
-  const data = AI_ANSWERS[state.lang];
+  const data = FAQ[state.lang];
   const bubble = aiAddMessage("bot", "");
   bubble.textContent = data.answers[key] || data.answers.fallback;
   aiScroll();
@@ -518,11 +518,11 @@ function aiReset() {
   if (!aiMessages) return;
   aiMessages.innerHTML = "";
   aiRefreshChips();
-  aiAddMessage("bot", AI_ANSWERS[state.lang].greeting);
+  aiAddMessage("bot", FAQ[state.lang].greeting);
 }
 
 function setupAI() {
-  if (!aiMessages || !aiForm || !aiChips || typeof AI_ANSWERS === "undefined") return;
+  if (!aiMessages || !aiForm || !aiChips || typeof FAQ === "undefined") return;
 
   aiReady = true;
   aiReset();

@@ -46,7 +46,7 @@
         <a href="#about" data-i18n="nav.about">Sobre</a>
         <a href="#skills" data-i18n="nav.skills">Stack</a>
         <a href="#projects" data-i18n="nav.projects">Projetos</a>
-        <a href="#ai" data-i18n="nav.ai">IA</a>
+        <a href="#faq" data-i18n="nav.ai">Perguntas</a>
         <a href="#contact" data-i18n="nav.contact">Contato</a>
       </nav>
 
@@ -283,40 +283,40 @@
         </div>
       </section>
 
-      <section class="section" id="ai">
+      <section class="section" id="faq">
         <header class="section-head">
-          <h2 data-i18n="ai.title">Pergunte sobre mim</h2>
-          <p class="section-sub" data-i18n="ai.sub">Um assistente que roda 100% no navegador e responde sobre trajetória, stack e projetos.</p>
+          <h2 data-i18n="ai.title">Perguntas frequentes</h2>
+          <p class="section-sub" data-i18n="ai.sub">Respostas prontas, escritas por mim, sobre trajetória, stack e projetos.</p>
         </header>
         <div class="ai-grid">
           <div class="ai-chat">
             <div class="ai-chat-bar">
               <span class="ai-mark" aria-hidden="true">EV</span>
               <div class="ai-chat-id">
-                <strong>EV-AI</strong>
-                <small><span data-i18n="ai.status">ativo · local</span></small>
+                <strong>FAQ</strong>
+                <small><span data-i18n="ai.status">respostas prontas</span></small>
               </div>
             </div>
             <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
             <div class="ai-chips" id="aiChips"></div>
             <form class="ai-form" id="aiForm">
-              <label class="sr-only" for="aiInput" data-i18n="ai.placeholder">Pergunte algo sobre mim...</label>
-              <input id="aiInput" name="message" type="text" autocomplete="off" placeholder="Pergunte algo sobre mim..." data-i18n-placeholder="ai.placeholder">
-              <button id="aiSend" type="submit" aria-label="Enviar mensagem" data-i18n-aria="ai.send">
+              <label class="sr-only" for="aiInput" data-i18n="ai.placeholder">Digite uma pergunta...</label>
+              <input id="aiInput" name="message" type="text" autocomplete="off" placeholder="Digite uma pergunta..." data-i18n-placeholder="ai.placeholder">
+              <button id="aiSend" type="submit" aria-label="Buscar resposta" data-i18n-aria="ai.send">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 4 16 8-16 8 4-8-4-8Z"/></svg>
               </button>
             </form>
           </div>
           <aside class="ai-panel">
-            <h3 data-i18n="ai.panelTitle">Sob o capô</h3>
-            <p class="ai-note" data-i18n="ai.note">As respostas vêm de um roteador de palavras-chave e de textos que eu escrevi. Sem servidor, sem chave de API.</p>
+            <h3 data-i18n="ai.panelTitle">Como funciona</h3>
+            <p class="ai-note" data-i18n="ai.note">Um código simples procura palavras-chave na pergunta e mostra um texto que eu escrevi. Não há modelo de IA, servidor nem chave de API.</p>
             <ul class="telemetry">
-              <li><span data-i18n="ai.metric.engine">Motor</span><strong data-i18n="ai.metric.engineValue">palavras-chave</strong></li>
+              <li><span data-i18n="ai.metric.engine">Busca</span><strong data-i18n="ai.metric.engineValue">palavras-chave</strong></li>
               <li><span data-i18n="ai.metric.where">Onde roda</span><strong data-i18n="ai.metric.whereValue">no seu navegador</strong></li>
               <li><span data-i18n="ai.metric.privacy">Dados enviados</span><strong data-i18n="ai.metric.privacyValue">nenhum</strong></li>
               <li><span data-i18n="ai.metric.languages">Idiomas</span><strong data-i18n="ai.metric.languagesValue">PT · EN</strong></li>
             </ul>
-            <p class="ai-note ai-note-foot" data-i18n="ai.noteFoot">Sem histórico salvo: recarregar a página começa a conversa do zero.</p>
+            <p class="ai-note ai-note-foot" data-i18n="ai.noteFoot">Sem histórico salvo: recarregar a página limpa as perguntas.</p>
           </aside>
         </div>
       </section>
@@ -491,7 +491,7 @@
         <ul>
           <li><a class="hwf-link" href="#about" data-i18n="footer.about">Sobre</a></li>
           <li><a class="hwf-link" href="#skills" data-i18n="footer.stack">Stack</a></li>
-          <li><a class="hwf-link" href="#ai" data-i18n="footer.ai">IA</a></li>
+          <li><a class="hwf-link" href="#faq" data-i18n="footer.ai">Perguntas</a></li>
         </ul>
       </nav>
       <nav class="hwf-col" data-i18n-aria="footer.contact" aria-label="Contato">
@@ -511,8 +511,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=2026-12-19-ai" defer></script>
-  <script src="assets/js/app.js?v=2026-12-19-about" defer></script>
+  <script src="assets/js/data.js?v=2026-12-23-faq" defer></script>
+  <script src="assets/js/app.js?v=2026-12-23-faq" defer></script>
   <script src="assets/js/halftone-footer.js?v=2026-11-15-i18n-2" defer></script>
 </body>
 </html>
