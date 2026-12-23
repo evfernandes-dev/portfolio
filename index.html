@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-19-contact">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-23-projetos">
 </head>
 <body>
   <script src="assets/js/intro.js?v=2026-12-19-full2"></script>
@@ -51,9 +51,8 @@
       </nav>
 
       <div class="header-tools">
-        <a class="tool gh-stat" id="ghStat" href="https://github.com/evfernandes-dev" target="_blank" rel="noopener" aria-label="GitHub">
+        <a class="tool gh-stat" href="https://github.com/evfernandes-dev" target="_blank" rel="noopener" aria-label="GitHub">
           <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span id="ghHeaderStars">5</span>
         </a>
         <button class="tool theme-btn" id="themeToggle" type="button" aria-label="Ativar tema escuro">
           <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
@@ -178,7 +177,7 @@
           </div>
           <div class="meta-row">
             <svg class="meta-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            <div class="meta-copy"><span class="meta-label" data-i18n="meta.github">GitHub</span><span class="meta-value meta-mono"><span id="statRepos">20</span> <span data-i18n="meta.repos">repositórios</span> · <span id="statFollowers">24</span> <span data-i18n="meta.followers">seguidores</span> · <span id="statStars">5</span> <span data-i18n="meta.stars">estrelas</span></span></div>
+            <div class="meta-copy"><span class="meta-label" data-i18n="meta.github">GitHub</span><a class="meta-value meta-mono" href="https://github.com/evfernandes-dev" target="_blank" rel="noopener">evfernandes-dev</a></div>
           </div>
           <div class="meta-row meta-row-email">
             <svg class="meta-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
@@ -200,7 +199,7 @@
         </header>
         <div class="about-body">
           <div class="about-text">
-            <p data-i18n="about.p1">Sou estudante de Análise e Desenvolvimento de Sistemas em Recife e construo sistemas com LLM em que o código não confia cegamente no modelo. Os argumentos de ferramenta são validados antes de executar, o agente só tem acesso de leitura ao banco e o comportamento é medido em experimentos reproduzíveis, comparando modelos em execuções repetidas.</p>
+            <p data-i18n="about.p1">Sou estudante de Análise e Desenvolvimento de Sistemas em Recife e construo sistemas com LLM em que o código não confia cegamente no modelo. Os argumentos de ferramenta são validados antes de executar, o agente só tem acesso de leitura ao banco e o comportamento é medido em experimentos reproduzíveis, com grupos de controle e execuções repetidas.</p>
             <p data-i18n="about.p2">No back-end, trabalho com Java e Spring Boot e com Python e FastAPI. Uso transações com lock para evitar conflitos de concorrência, migrações versionadas com Flyway e testes de integração em MySQL real com Testcontainers. Também publico o que não deu certo, com os dados, porque um resultado negativo medido também ensina.</p>
             <p data-i18n="about.p3">Desde março de 2026 sou Assistente de Farmácia na Prefeitura do Recife. Foi lá que nasceram o Estoque IA e a Calculadora de Valproato. A calculadora é usada hoje por 4 pessoas e reduziu o planejamento da dispensação de 20 para 5 minutos.</p>
             <p data-i18n="about.p4">Busco estágio em AI Engineering ou back-end.</p>
@@ -511,8 +510,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=2026-12-23-faq" defer></script>
-  <script src="assets/js/app.js?v=2026-12-23-faq" defer></script>
+  <script src="assets/js/data.js?v=2026-12-23-projetos" defer></script>
+  <script src="assets/js/app.js?v=2026-12-23-projetos" defer></script>
   <script src="assets/js/halftone-footer.js?v=2026-11-15-i18n-2" defer></script>
 </body>
 </html>

@@ -56,8 +56,8 @@ const PROJECTS = [
     docs: "",
     tech: ["Python", "Ollama", "Tool calling", "RAG", "SQLite"],
     desc: {
-      pt: "Agente local que responde sobre o estoque de uma farmácia fictícia. O modelo nunca escreve SQL: o código valida os argumentos, o banco abre em somente leitura e há checagem de grounding. 164 testes e CI.",
-      en: "Local agent that answers questions about a fictional pharmacy stock. The model never writes SQL: code validates arguments, the database opens read-only and answers are grounding-checked. 164 tests and CI."
+      pt: "Agente local que responde sobre o estoque de uma farmácia fictícia. O modelo nunca escreve SQL: o código valida os argumentos, o banco abre em somente leitura, e nomes ou datas sem lastro na consulta geram um aviso. 166 testes e CI.",
+      en: "Local agent that answers questions about a fictional pharmacy stock. The model never writes SQL: code validates arguments, the database opens read-only, and names or dates the query does not back get a warning. 166 tests and CI."
     }
   },
   {
@@ -70,8 +70,8 @@ const PROJECTS = [
     docs: "",
     tech: ["Python", "LLM evaluation", "RAG", "MySQL"],
     desc: {
-      pt: "Experimento controlado sobre um LLM pequeno resolvendo a Torre de Hanói, com e sem RAG: pré-registro, grupos de controle e validador determinístico. Resultado negativo publicado. 210 testes.",
-      en: "Controlled experiment on a small LLM solving the Tower of Hanoi with and without RAG: pre-registration, control groups and a deterministic validator. Negative result published. 210 tests."
+      pt: "Experimento controlado sobre um LLM pequeno resolvendo a Torre de Hanói, com e sem RAG: pré-registro, grupos de controle e validador determinístico. O que mudou o resultado foi o prompt, não o RAG. 210 testes e CI.",
+      en: "Controlled experiment on a small LLM solving the Tower of Hanoi with and without RAG: pre-registration, control groups and a deterministic validator. What changed the result was the prompt, not RAG. 210 tests and CI."
     }
   },
   {
@@ -84,8 +84,8 @@ const PROJECTS = [
     docs: "",
     tech: ["Python", "Ollama", "Benchmark", "RAG"],
     desc: {
-      pt: "Benchmark reproduzível: exemplos recuperados ajudam o Qwen2.5 3B a resolver um cubo 2x2? 120 partidas versionadas em JSONL, com baselines, análise do viés de resposta do modelo e CI.",
-      en: "Reproducible benchmark: do retrieved examples help Qwen2.5 3B solve a 2x2 cube? 120 games versioned as JSONL, with baselines, an analysis of the model's answer bias and CI."
+      pt: "Exemplos recuperados ajudam o Qwen2.5 3B a resolver um cubo 2x2? São 120 partidas versionadas em JSONL, com baselines e CI. A diferença medida não é do RAG: sem exemplos, o modelo quase sempre repetia o mesmo giro.",
+      en: "Do retrieved examples help Qwen2.5 3B solve a 2x2 cube? 120 games versioned as JSONL, with baselines and CI. The measured gap is not about RAG: without examples, the model almost always repeated the same move."
     }
   },
   {
@@ -98,8 +98,8 @@ const PROJECTS = [
     docs: "",
     tech: ["Java", "Spring Boot", "MySQL", "Flyway", "Testcontainers"],
     desc: {
-      pt: "API bancária com transferência sem deadlock (locks em ordem de id), extrato imutável, migrações Flyway e testes de concorrência em MySQL real. 33 testes e CI.",
-      en: "Banking API with deadlock-free transfers (locks in id order), an append-only statement, Flyway migrations and concurrency tests on real MySQL. 33 tests and CI."
+      pt: "API bancária com transferência sem deadlock (locks em ordem de id), extrato imutável, migrações Flyway e testes de concorrência em MySQL real. Projeto de estudo, sem autenticação. 37 testes e CI.",
+      en: "Banking API with deadlock-free transfers (locks in id order), an append-only statement, Flyway migrations and concurrency tests on real MySQL. Study project, no authentication. 37 tests and CI."
     }
   },
   {
@@ -126,8 +126,8 @@ const PROJECTS = [
     docs: "",
     tech: ["Java 21", "Spring Security", "MySQL", "OpenAPI", "Docker"],
     desc: {
-      pt: "API de chamados com perfis USER e ADMIN, DTOs, paginação, Swagger UI e startup que recusa senha fraca. 27 testes e CI.",
-      en: "Ticket API with USER and ADMIN roles, DTOs, pagination, Swagger UI and a startup that refuses weak passwords. 27 tests and CI."
+      pt: "API de chamados com perfis USER e ADMIN, DTOs, paginação, Swagger UI e startup que recusa senha fraca. 30 testes e CI.",
+      en: "Ticket API with USER and ADMIN roles, DTOs, pagination, Swagger UI and a startup that refuses weak passwords. 30 tests and CI."
     }
   },
   {
@@ -137,8 +137,8 @@ const PROJECTS = [
     featured: false,
     tech: ["Java", "Ollama", "LLM local", "Terminal"],
     desc: {
-      pt: "Jogo de xadrez no terminal em Java puro, com regras completas (roque, en passant, promoção e xeque-mate) e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
-      en: "Terminal chess game in pure Java with full rules (castling, en passant, promotion and checkmate) and a mode against a local LLM through Ollama, with three difficulty levels."
+      pt: "Jogo de xadrez no terminal em Java puro, com roque, en passant, promoção e xeque-mate, e modo contra um LLM local via Ollama, com três níveis de dificuldade.",
+      en: "Terminal chess game in pure Java with castling, en passant, promotion and checkmate, and a mode against a local LLM through Ollama, with three difficulty levels."
     }
   },
   {
@@ -157,7 +157,7 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/shopee-afiliados-n8n",
     cat: "automation",
     featured: false,
-    tech: ["n8n", "REST API", "GraphQL", "Telegram", "Docker"],
+    tech: ["n8n", "REST API", "GraphQL", "Telegram"],
     desc: {
       pt: "Workflow no n8n que consulta a API de afiliados da Shopee, filtra acessórios de eletrônicos, remove duplicatas e publica ofertas no Telegram a cada 30 minutos.",
       en: "n8n workflow that queries the Shopee Affiliate API, filters electronics accessories, removes duplicates and publishes offers to Telegram every 30 minutes."
@@ -168,21 +168,10 @@ const PROJECTS = [
     repo: "https://github.com/evfernandes-dev/calculadora-valproato",
     cat: "python",
     featured: false,
-    tech: ["Python", "CustomTkinter"],
+    tech: ["Python", "CustomTkinter", "MySQL"],
     desc: {
       pt: "Aplicativo desktop em Python/CustomTkinter que planeja a dispensação de valproato em farmácia pública, calculando mês a mês as caixas fechadas e o saldo restante.",
       en: "Python/CustomTkinter desktop app that plans valproate dispensing at a public pharmacy, calculating sealed boxes and the remaining balance month by month."
-    }
-  },
-  {
-    name: "Tradutor de Documentos",
-    repo: "https://github.com/evfernandes-dev/tradutor-documentos",
-    cat: "python",
-    featured: false,
-    tech: ["Python", "PDF", "DOCX"],
-    desc: {
-      pt: "Aplicativo desktop em Python para traduzir arquivos TXT, PDF, DOCX, ODT e RTF, com escolha de idiomas, salvamento do resultado e histórico local.",
-      en: "Python desktop app for translating TXT, PDF, DOCX, ODT and RTF files, with language selection, saving and local translation history."
     }
   },
   {

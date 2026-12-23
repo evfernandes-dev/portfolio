@@ -40,9 +40,6 @@ const I18N = {
     "meta.focus": "Foco",
     "meta.focusValue": "Agentes LLM · RAG · Avaliação · APIs",
     "meta.github": "GitHub",
-    "meta.repos": "repositórios",
-    "meta.followers": "seguidores",
-    "meta.stars": "estrelas",
     "meta.email": "E-mail",
     "meta.copy": "Copiar",
     "meta.copied": "Copiado",
@@ -52,7 +49,7 @@ const I18N = {
     "link.email": "E-mail",
     "about.title": "Sobre",
     "about.sub": "IA aplicada, com engenharia de software por baixo.",
-    "about.p1": "Sou estudante de Análise e Desenvolvimento de Sistemas em Recife e construo sistemas com LLM em que o código não confia cegamente no modelo. Os argumentos de ferramenta são validados antes de executar, o agente só tem acesso de leitura ao banco e o comportamento é medido em experimentos reproduzíveis, comparando modelos em execuções repetidas.",
+    "about.p1": "Sou estudante de Análise e Desenvolvimento de Sistemas em Recife e construo sistemas com LLM em que o código não confia cegamente no modelo. Os argumentos de ferramenta são validados antes de executar, o agente só tem acesso de leitura ao banco e o comportamento é medido em experimentos reproduzíveis, com grupos de controle e execuções repetidas.",
     "about.p2": "No back-end, trabalho com Java e Spring Boot e com Python e FastAPI. Uso transações com lock para evitar conflitos de concorrência, migrações versionadas com Flyway e testes de integração em MySQL real com Testcontainers. Também publico o que não deu certo, com os dados, porque um resultado negativo medido também ensina.",
     "about.p3": "Desde março de 2026 sou Assistente de Farmácia na Prefeitura do Recife. Foi lá que nasceram o Estoque IA e a Calculadora de Valproato. A calculadora é usada hoje por 4 pessoas e reduziu o planejamento da dispensação de 20 para 5 minutos.",
     "about.p4": "Busco estágio em AI Engineering ou back-end.",
@@ -166,9 +163,6 @@ const I18N = {
     "meta.focus": "Focus",
     "meta.focusValue": "LLM agents · RAG · Evals · APIs",
     "meta.github": "GitHub",
-    "meta.repos": "repositories",
-    "meta.followers": "followers",
-    "meta.stars": "stars",
     "meta.email": "Email",
     "meta.copy": "Copy",
     "meta.copied": "Copied",
@@ -178,7 +172,7 @@ const I18N = {
     "link.email": "Email",
     "about.title": "About",
     "about.sub": "Applied AI, with software engineering underneath.",
-    "about.p1": "I am a Systems Analysis and Development student in Recife, and I build LLM systems where the code does not blindly trust the model. Tool arguments are validated before execution, the agent has read-only access to the database and behavior is measured in reproducible experiments, comparing models across repeated runs.",
+    "about.p1": "I am a Systems Analysis and Development student in Recife, and I build LLM systems where the code does not blindly trust the model. Tool arguments are validated before execution, the agent has read-only access to the database and behavior is measured in reproducible experiments, with control groups and repeated runs.",
     "about.p2": "On the back-end I work with Java and Spring Boot and with Python and FastAPI. I use locked transactions to avoid concurrency conflicts, versioned migrations with Flyway and integration tests on real MySQL with Testcontainers. I also publish what did not work, with the data, because a measured negative result teaches too.",
     "about.p3": "Since March 2026 I have been a Pharmacy Assistant at the Recife City Hall. That is where Estoque IA and the Valproate Calculator were born. The calculator is used by 4 people today and cut dispensing planning from 20 to 5 minutes.",
     "about.p4": "I am looking for an AI Engineering or back-end internship.",
@@ -762,15 +756,6 @@ function applyLanguage(lang, persist) {
       "aria-label",
       header && header.classList.contains("is-open") ? t("a11y.close") : t("a11y.menu")
     );
-  }
-
-  const ghStat = document.getElementById("ghStat");
-  if (ghStat) {
-    const stars = document.getElementById("ghHeaderStars");
-    const count = stars ? stars.textContent : "4";
-    const label = `${t("meta.github")} · ${count} ${t("meta.stars")}`;
-    ghStat.setAttribute("aria-label", label);
-    ghStat.setAttribute("title", label);
   }
 
   updateThemeUI();

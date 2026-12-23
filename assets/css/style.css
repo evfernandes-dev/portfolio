@@ -311,9 +311,6 @@ main .shell {
   color: var(--muted);
 }
 
-.gh-stat span {
-  line-height: 1;
-}
 
 .theme-btn {
   position: relative;
